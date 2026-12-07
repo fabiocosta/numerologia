@@ -1,0 +1,20 @@
+# Banco local exclusivo deste repositório. Não aponta para outro projeto.
+# Usuário, senha e banco vêm de .env, que não entra no Git. Veja .env.example.
+name: numerologia
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: numerologia-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER em .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD em .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Defina POSTGRES_DB em .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - numerologia_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  numerologia_postgres_data:
+    name: numerologia_postgres_data
