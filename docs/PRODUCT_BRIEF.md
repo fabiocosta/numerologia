@@ -1,20 +1,21 @@
 # Produto — Numerologia
 
-Status deste documento: visão confirmada para o início do produto. Preços, provedores e prioridade comercial de mercado continuam pendentes.
+Status deste documento: visão de produto. Em 08/12/2026 o primeiro lançamento foi limitado a sete indicadores. O detalhe está em [MVP_SCOPE.md](MVP_SCOPE.md). Preços, provedores e prioridade de mercado continuam pendentes. O nome comercial desse primeiro lançamento também continua pendente.
 
 ## O que é
 
 Numerologia é uma plataforma online de autoconhecimento. A primeira metodologia é a numerologia pitagórica. O produto será comercializado internacionalmente.
 
-A plataforma tem dois produtos e um módulo permanente:
+A primeira entrega comercial é um recorte de sete indicadores. Não é o Mapa Numerológico Integral e não é o acompanhamento trimestral. Entradas: nome completo de nascimento e data de nascimento.
 
 | Peça | Natureza | Situação |
 | --- | --- | --- |
-| Mapa Numerológico Integral | Compra única | Previsto, não implementado |
-| Ciclos | Acompanhamento trimestral | Previsto, não implementado |
-| Caderno de Integração | Módulo privado e permanente do usuário | Fronteira de domínio criada; persistência pendente |
+| Primeiro lançamento, sete indicadores | Análise a partir do nome e da data | Escopo definido em 08/12/2026. Não implementado |
+| Mapa Numerológico Integral | Compra única, versão posterior | Fora do primeiro lançamento |
+| Ciclos | Acompanhamento trimestral, versão posterior | Fora do primeiro lançamento |
+| Caderno de Integração | Módulo privado e permanente do usuário | Fronteira de domínio criada; persistência pendente. Não é necessário para gerar a primeira análise |
 
-A Pirâmide Numerológica não é um terceiro produto. É uma camada futura do Mapa, exclusiva de uma fase pós-MVP.
+A Pirâmide Numerológica não é um terceiro produto. É uma camada futura do Mapa Integral, exclusiva de uma fase ainda posterior.
 
 ## Idiomas e moedas
 
@@ -32,24 +33,23 @@ Moedas comerciais confirmadas:
 
 O idioma inicial da interface técnica é o português. A ordem de prioridade dos mercados e os preços em cada moeda estão pendentes.
 
+## Primeiro lançamento
+
+Expressão, Alma, Personalidade, Caminho de Vida, Ciclos de Vida, Pináculos e Desafios. As regras são as ADRs já aceitas. P18-B não entra. Dia de Nascimento, Ano Pessoal, Mês Pessoal, Dia Pessoal e trimestre não entram. O catálogo deste recorte tem 80 verbetes. Quatro estão aprovados e não publicados. Cinco Caminhos estão propostos. Nenhum cálculo está implementado.
+
+O PDF faz parte da entrega prevista, até decisão humana em contrário. O nome comercial será escolhido para não prometer o mapa integral.
+
 ## Mapa Numerológico Integral
 
-Relatório aprofundado, entregue em PDF, de compra única. O conteúdo previsto é:
+Versão posterior. Relatório aprofundado, de compra única. Soma ao primeiro lançamento:
 
-- Caminho de Vida
-- Expressão
-- Alma
-- Personalidade
 - Dia de nascimento
-- Ciclos de vida
-- Pináculos
-- Desafios
 - Interpretação integrada
 - Síntese de autoconhecimento
 
-O PDF definitivo não faz parte desta etapa. As regras matemáticas desses itens estão em [METHODOLOGY_SPEC.md](METHODOLOGY_SPEC.md) e ainda não foram aprovadas.
+As regras matemáticas dos indicadores já decididos estão nas ADRs aceitas e em [METHODOLOGY_SPEC.md](METHODOLOGY_SPEC.md). O status global da metodologia continua `pending`: uma ADR aceita não libera o motor. A interpretação integrada e a síntese são P18-B, na decisão [0029](decisions/0029-politica-editorial.md), e ainda não têm texto.
 
-A lista acima é o Mapa pitagórico. A Pirâmide Numerológica não faz parte dela.
+Esta lista, junto com os sete indicadores do primeiro lançamento, é o Mapa pitagórico. A Pirâmide Numerológica não faz parte dela.
 
 ## Pirâmide Numerológica
 
@@ -64,19 +64,20 @@ Segunda camada de aprofundamento do Mapa Numerológico Integral. A fase é exclu
 
 ## Ciclos
 
-Acompanhamento trimestral. O conteúdo previsto é:
+Versão posterior ao primeiro lançamento. Acompanhamento trimestral. O conteúdo previsto é:
 
 - Ano pessoal
 - Mês pessoal
 - Análise dos três meses do trimestre
-- Pináculo e desafio vigentes
+- Os quatro Pináculos e os marcos de idade, sem seleção de um vigente
+- Os quatro Desafios, com o terceiro identificado como principal, sem seleção de um vigente
 - Relatório trimestral
 - Caderno de Integração
 - Histórico de reflexões
 - Revisão de ciclo
 - Intenções pessoais
 
-A definição de trimestre — civil, a partir do aniversário ou a partir da compra — está pendente. Enquanto isso, o domínio de assinatura apenas registra que o produto é recorrente e trimestral.
+O trimestre analisado é o trimestre civil escolhido pela pessoa, na decisão [0028](decisions/0028-recorte-do-trimestre.md). Os Pináculos e os Desafios seguem as decisões [0025](decisions/0025-temporalidade-dos-pinaculos.md) e [0024](decisions/0024-temporalidade-dos-desafios.md): os quatro resultados são apresentados e nenhum vigente é selecionado. O domínio de assinatura apenas registra que o produto é recorrente e trimestral. Se o período cobrado coincide com o trimestre consultado continua em aberto.
 
 ## Caderno de Integração
 
@@ -117,24 +118,26 @@ Provedor, prompts e interface do assistente ficam para uma etapa posterior. Não
 10. Uma futura astrologia entra como outro domínio, sem fundir as metodologias.
 11. A Pirâmide Numerológica aprofunda o Mapa numa fase posterior, sem misturar as regras com as do motor pitagórico.
 
-## Fora desta etapa
+## Fora do primeiro lançamento
 
-- Cobrança real
-- Assinatura operando
-- Contas e autenticação
-- Cálculos numerológicos
-- Textos interpretativos
-- PDF definitivo
+- Dia de Nascimento, Ano Pessoal, Mês Pessoal, Dia Pessoal e trimestre
+- P18-B, síntese e qualquer texto que dependa de indicador adiado
+- Dívida cármica como capítulo, compatibilidade, família, ponte, maturidade e os demais indicadores nomeados em [MVP_SCOPE.md](MVP_SCOPE.md)
+- O produto Ciclos e a assinatura
 - Assistente de IA
 - Astrologia
 - Pirâmide Numerológica
 
+Cobrança, conta e autenticação não são fórmula. Também não estão nos onze critérios de «análise pronta». Entram no portão de venda, descrito no mesmo arquivo de escopo. O cálculo continua bloqueado até autorização específica.
+
 ## Pendências de produto
 
-- Preço do Mapa e preço do Ciclos em BRL, PYG e USD
+- Nome comercial do primeiro lançamento
+- Confirmar ou retirar o PDF desse lançamento
+- Preço da primeira análise e, mais tarde, preço do Mapa Integral e do Ciclos em BRL, PYG e USD
 - Provedor de pagamento para cada moeda
 - Prioridade de lançamento entre os mercados
-- Definição operacional de trimestre
+- Se o período cobrado na assinatura coincide com o trimestre civil consultado
 - Se “revisão de ciclo” e “revisão trimestral” são o mesmo registro
 - Textos-guia dos registros orientados
 - Catálogo de temas de reflexão ligados a cada relatório

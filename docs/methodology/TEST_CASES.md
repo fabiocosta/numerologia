@@ -2,7 +2,7 @@
 
 Status: **especificação de testes, não suíte automatizada**. Nenhum caso entrou no motor. A metodologia inteira permanece `pending`.
 
-Desde 2026-12-06, Expressão, Alma e Personalidade têm resultado esperado na especificação. O inventário e a política `mestre-11-22-33` estão aceitos nas ADRs [0015](../decisions/0015-inventario-de-vogais.md) e [0016](../decisions/0016-reducao-expressao-alma-personalidade.md). Desde 2026-12-07, a data e o Caminho de Vida também têm resultado esperado, nas ADRs [0018](../decisions/0018-data-de-nascimento.md) e [0019](../decisions/0019-caminho-de-vida.md). O Caminho aceito é a coluna Componentes. Inteiros e algarismos permanecem comparação. Nenhum caso entrou no motor. Desde 2026-12-07, o Dia de Nascimento e os Ciclos de Vida também têm resultado esperado, nas ADRs [0020](../decisions/0020-dia-de-nascimento.md) e [0021](../decisions/0021-ciclos-de-vida.md). Desde 2026-12-07, os Pináculos também têm resultado esperado, na ADR [0022](../decisions/0022-pinaculos.md). Desafios, ano pessoal e mês pessoal continuam sem fórmula.
+Desde 2026-12-06, Expressão, Alma e Personalidade têm resultado esperado na especificação. O inventário e a política `mestre-11-22-33` estão aceitos nas ADRs [0015](../decisions/0015-inventario-de-vogais.md) e [0016](../decisions/0016-reducao-expressao-alma-personalidade.md). Desde 2026-12-07, a data e o Caminho de Vida também têm resultado esperado, nas ADRs [0018](../decisions/0018-data-de-nascimento.md) e [0019](../decisions/0019-caminho-de-vida.md). O Caminho aceito é a coluna Componentes. Inteiros e algarismos permanecem comparação. Nenhum caso entrou no motor. Desde 2026-12-07, o Dia de Nascimento e os Ciclos de Vida também têm resultado esperado, nas ADRs [0020](../decisions/0020-dia-de-nascimento.md) e [0021](../decisions/0021-ciclos-de-vida.md). Desde 2026-12-07, os Pináculos também têm resultado esperado, na ADR [0022](../decisions/0022-pinaculos.md). Desde 2026-12-07, os Desafios também têm resultado esperado, na ADR [0023](../decisions/0023-desafios.md). Desde 2026-12-07, o Ano Pessoal também tem resultado esperado, na ADR [0026](../decisions/0026-ano-pessoal.md). Desde 2026-12-07, o Mês Pessoal e o Dia Pessoal também têm resultado esperado, na ADR [0027](../decisions/0027-mes-pessoal-e-dia-pessoal.md). Desde 2026-12-07, o recorte do trimestre também tem regra de apresentação, na ADR [0028](../decisions/0028-recorte-do-trimestre.md). O trimestre não tem número próprio.
 
 Aceito e testável na especificação, ainda sem código:
 
@@ -21,7 +21,11 @@ Aceito e testável na especificação, ainda sem código:
 - O Caminho de Vida é a montagem por componentes. 11, 22 e 33 param no componente e no total. O valor preservado entra na soma. ADR [0019](../decisions/0019-caminho-de-vida.md).
 - O Dia de Nascimento é independente. Para em 11 e 22. 33 não entra. O dia original não é um segundo resultado. ADR [0020](../decisions/0020-dia-de-nascimento.md).
 - Os Ciclos de Vida são mês, dia e ano. 11 e 22 permanecem. 33 segue para 6. A duração é a tabela da ADR [0021](../decisions/0021-ciclos-de-vida.md). A troca é o aniversário. Em 29 de fevereiro, ano comum, a troca é 1.º de março.
-- Os Pináculos são quatro. Mês, dia e ano são reduzidos antes das somas, e 11, 22 e 33 permanecem. Na duração, o Caminho mestre entra reduzido. O dia da transição não está decidido. ADR [0022](../decisions/0022-pinaculos.md).
+- Os Pináculos são quatro. Mês, dia e ano são reduzidos antes das somas, e 11, 22 e 33 permanecem. Na duração, o Caminho mestre entra reduzido. Os marcos são `T`, `T + 9` e `T + 18`. Não há Pináculo vigente nem dia de transição preenchido. ADR [0022](../decisions/0022-pinaculos.md) e ADR [0025](../decisions/0025-temporalidade-dos-pinaculos.md).
+- Os Desafios são quatro diferenças absolutas. Mês, dia e ano entram como um dígito, e 11, 22 e 33 também. Zero é resultado. O terceiro é o principal. Não há desafio vigente nem idade preenchida. ADR [0023](../decisions/0023-desafios.md) e ADR [0024](../decisions/0024-temporalidade-dos-desafios.md).
+- O Ano Pessoal é a soma integral do mês, do dia e do ano de referência, até um dígito de 1 a 9. 11, 22 e 33 seguem. O ano não é abreviado. Não há vigente nem cúspide. A consulta anterior ao ano de nascimento não é oferecida, e essa recusa é de produto. ADR [0026](../decisions/0026-ano-pessoal.md).
+- O Mês Pessoal e o Dia Pessoal são a soma longa, com o mês civil inteiro e o dia civil inteiro. Dezembro entra como 12. A data consultada segue a ADR 0018. 11, 22 e 33 seguem. Não há vigente nem cúspide individual. A janela do ano é a restrição de produto da ADR 0026. ADR [0027](../decisions/0027-mes-pessoal-e-dia-pessoal.md).
+- O trimestre civil agrupa três Meses Pessoais: janeiro–março, abril–junho, julho–setembro ou outubro–dezembro. A pessoa escolhe o ano e o trimestre. Não há soma, número trimestral nem vigente. A data atual não seleciona o período. 29 de fevereiro não move fevereiro. ADR [0028](../decisions/0028-recorte-do-trimestre.md).
 
 A tabela A–Z, a normalização, o inventário e a redução dos três indicadores do nome estão aceitos na especificação. O código do motor continua recusando qualquer cálculo.
 
@@ -297,7 +301,7 @@ Se 33 também for mestre, o final é 33. Essa é a política aceita do Caminho. 
 
 ## Resultados de P5 e P6
 
-Aceitos em [0018](../decisions/0018-data-de-nascimento.md) e [0019](../decisions/0019-caminho-de-vida.md). A coluna Componentes é o Caminho de Vida. Inteiros e algarismos não são o cálculo. Nenhum número entrou no motor. O Dia de Nascimento está na ADR [0020](../decisions/0020-dia-de-nascimento.md). Os Ciclos de Vida estão na ADR [0021](../decisions/0021-ciclos-de-vida.md). Os Pináculos estão na ADR [0022](../decisions/0022-pinaculos.md). P13 a P18 continuam sem fórmula.
+Aceitos em [0018](../decisions/0018-data-de-nascimento.md) e [0019](../decisions/0019-caminho-de-vida.md). A coluna Componentes é o Caminho de Vida. Inteiros e algarismos não são o cálculo. Nenhum número entrou no motor. O Dia de Nascimento está na ADR [0020](../decisions/0020-dia-de-nascimento.md). Os Ciclos de Vida estão na ADR [0021](../decisions/0021-ciclos-de-vida.md). Os Pináculos estão na ADR [0022](../decisions/0022-pinaculos.md). Os Desafios estão na ADR [0023](../decisions/0023-desafios.md). O Ano Pessoal está na ADR [0026](../decisions/0026-ano-pessoal.md). O Mês Pessoal e o Dia Pessoal estão na ADR [0027](../decisions/0027-mes-pessoal-e-dia-pessoal.md). O trimestre civil está na ADR [0028](../decisions/0028-recorte-do-trimestre.md) e não tem fórmula própria. P18 continua sem texto.
 
 `1987-01-22` é dia 22, mês 1, ano 1987. A frase localizada não entra no cálculo.
 
@@ -323,7 +327,7 @@ Inteiros e algarismos não são equivalentes quando 11, 22 ou 33 param. A discor
 
 ## Resultados de P10
 
-Aceitos em [0020](../decisions/0020-dia-de-nascimento.md). A coluna «Para em 11 e 22» é o resultado principal. Calendário e redução plena não são o cálculo. O dia original fica na trilha e não é um segundo resultado. Nenhum número entrou no motor. P13 a P18 continuam sem fórmula. Os Ciclos de Vida estão na seção seguinte. Os Pináculos estão depois deles.
+Aceitos em [0020](../decisions/0020-dia-de-nascimento.md). A coluna «Para em 11 e 22» é o resultado principal. Calendário e redução plena não são o cálculo. O dia original fica na trilha e não é um segundo resultado. Nenhum número entrou no motor. O Ano Pessoal está na ADR [0026](../decisions/0026-ano-pessoal.md). O Mês Pessoal e o Dia Pessoal estão na ADR [0027](../decisions/0027-mes-pessoal-e-dia-pessoal.md). O trimestre civil está na ADR [0028](../decisions/0028-recorte-do-trimestre.md) e não tem fórmula própria. P18 continua sem texto. Os Ciclos de Vida estão na seção seguinte. Os Pináculos e os Desafios estão depois deles.
 
 | Dia | Calendário, origem | Plena, não usada | Resultado aceito |
 | --- | --- | --- | --- |
@@ -453,7 +457,7 @@ Data incompleta ou inválida não registra regra, idade de transição nem dia d
 
 ## Resultados de P12
 
-Aceitos em [0022](../decisions/0022-pinaculos.md). Especificação documental. Nenhum número entrou no motor. A forma interna é `YYYY-MM-DD`. 11/05/1984 é `1984-05-11`. O Caminho citado é o da ADR 0019 e só fornece o número que a duração reduz. A lista dos Ciclos de Vida não é a desta conta: aqui 33 pode ser resultado. A fronteira dos Ciclos de Vida não é a do Pináculo. Estes casos não escolhem o dia da transição.
+Aceitos em [0022](../decisions/0022-pinaculos.md). Especificação documental. Nenhum número entrou no motor. A forma interna é `YYYY-MM-DD`. 11/05/1984 é `1984-05-11`. O Caminho citado é o da ADR 0019 e só fornece o número que a duração reduz. A lista dos Ciclos de Vida não é a desta conta: aqui 33 pode ser resultado. A fronteira dos Ciclos de Vida não é a do Pináculo. A ADR [0025](../decisions/0025-temporalidade-dos-pinaculos.md) decide que estes casos apresentam os marcos de idade e não preenchem dia de transição nem Pináculo vigente.
 
 ### Números
 
@@ -485,21 +489,221 @@ A página atual publica, à parte destas três datas, o Caminho 8 na idade 28. `
 
 O livro relaciona a mudança aos Anos Pessoais 9 e 1. Para `1949-05-15`, a idade 29 cai em 1978. A conta de compatibilidade da investigação dá 9 em 1978 e 1 em 1979. Essa conta não é caso de P14, não escolhe o dia e não é regra operacional.
 
-### O que estes casos não decidem
+### O que a apresentação não preenche
 
-O dia exato da transição. Aniversário ou ano civil como fronteira. Se os nove anos vão de aniversário a aniversário. 29 de fevereiro. Horário. Fuso. Cúspide do Ano Pessoal. A fronteira dos Ciclos de Vida, inclusive 1.º de março, não preenche esses pontos.
+A ADR 0025 não escolhe aniversário, ano civil, posse do dia da idade `T`, intervalo exato entre aniversários, 29 de fevereiro, horário, fuso nem Pináculo vigente. A relação com os Anos Pessoais 9 e 1 permanece contexto e não é regra destes casos. A fronteira dos Ciclos de Vida, inclusive 1.º de março, não entra.
 
 Data incompleta ou inválida não produz Pináculos nem `T`.
 
 ### Trilha
 
-A trilha futura registra os quatro números, as etapas, o Caminho, o dígito da duração e as três idades da fórmula. Não registra dia de calendário da transição.
+A trilha futura registra os quatro números, as etapas, o Caminho, o dígito da duração e as três idades da fórmula. Não registra dia de calendário da transição nem vigente.
 
-| Caso | Regra registrada | Idades da fórmula | Dia de transição |
+| Caso | Regra registrada | Idades da fórmula | Dia de transição e vigente |
 | --- | --- | --- | --- |
-| TC-PIN-1984 | Página atual. Caminho 11 reduzido a 2 só na duração | 34, 43 e 52 | Não decidido. O campo não é preenchido |
-| TC-PIN-1949 | Página atual. Caminho 7. As idades coincidem com o livro de 2002 | 29, 38 e 47 | Não decidido. O campo não é preenchido |
-| TC-PIN-2002 | Página atual. Caminho 6. Conta reconstruída | 30, 39 e 48 | Não decidido. O campo não é preenchido |
+| TC-PIN-1984 | Página atual. Caminho 11 reduzido a 2 só na duração | 34, 43 e 52 | Não se determina. O campo não é preenchido |
+| TC-PIN-1949 | Página atual. Caminho 7. As idades coincidem com o livro de 2002 | 29, 38 e 47 | Não se determina. O campo não é preenchido |
+| TC-PIN-2002 | Página atual. Caminho 6. Conta reconstruída | 30, 39 e 48 | Não se determina. O campo não é preenchido |
+
+## Resultados de P13
+
+Aceitos em [0023](../decisions/0023-desafios.md). Especificação documental. Nenhum número entrou no motor. A forma interna é `YYYY-MM-DD`. 22/01/1987 é `1987-01-22`. O Caminho da ADR 0019 não muda: em `1987-01-22` continua 3, e o dia 22 entra no desafio como 4. A lista dos Pináculos não é a desta conta: aqui 11, 22 e 33 são reduzidos antes da subtração. A fronteira dos Ciclos de Vida e as idades dos Pináculos não preenchem o desafio. A ADR [0024](../decisions/0024-temporalidade-dos-desafios.md) decide que estes casos não preenchem idade, dia de transição nem desafio vigente. Zero é resultado e não é `empty`. O terceiro número é o principal.
+
+### Números
+
+| Caso | Data | Mês | Dia | Ano | D1 | D2 | D3 | D4 | Origem |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-CHAL-1987 | `1987-01-22` | 1 | 4 | 7 | 3 | 3 | 0 | 6 | Aplicação da regra aprovada. O zero do principal é resultado |
+| TC-CHAL-1962 | `1962-07-03` | 7 | 3 | 9 | 4 | 6 | 2 | 2 | Publicada. Página atual *The Challenges*, exemplo 7/3/1962 |
+| TC-CHAL-1936 | `1936-10-12` | 1 | 3 | 1 | 2 | 2 | 0 | 0 | Publicada. Página atual de procedimentos matemáticos. Os dois zeros são resultado |
+| TC-CHAL-1991 | `1991-07-07` | 7 | 7 | 2 | 0 | 5 | 5 | 5 | Números publicados no relatório Decoz de 1985/2003. As idades desse relatório não são a regra |
+| TC-CHAL-1984 | `1984-05-11` | 5 | 2 | 4 | 3 | 2 | 1 | 1 | Aplicação. O dia 11 entra como 2 e o ano 22 entra como 4 |
+
+`1987-01-22`: o dia 22 segue para 4. O ano 25 segue para 7. D1 = |1 − 4| = 3. D2 = |4 − 7| = 3. D3 = |3 − 3| = 0. D4 = |1 − 7| = 6. Conservar o 22 na subtração não é o resultado.
+
+`1962-07-03`: mês 7, dia 3, ano 18 → 9. D1 = |7 − 3| = 4. D2 = |3 − 9| = 6. D3 = |4 − 6| = 2. D4 = |7 − 9| = 2.
+
+`1936-10-12`: o mês 10 segue para 1. O dia 12 segue para 3. O ano 19 segue para 1. D1 = 2. D2 = 2. D3 = 0. D4 = 0.
+
+`1991-07-07`: mês 7, dia 7, ano 20 → 2. D1 = 0. D2 = 5. D3 = 5. D4 = 5. O zero do primeiro é resultado.
+
+`1984-05-11`: o dia 11 segue para 2. O ano 22 segue para 4. D1 = |5 − 2| = 3. D2 = |2 − 4| = 2. D3 = |3 − 2| = 1. D4 = |5 − 4| = 1.
+
+A leitura comparativa de Machado, com um dígito e três diferenças, não é o resultado destes casos. Em `1987-01-22` ela daria 3, 6 e 3, e o principal deixaria de ser 0.
+
+### O que a apresentação não preenche
+
+A ADR 0024 não escolhe idade, aniversário, ano civil, 29 de fevereiro, horário, fuso nem um desafio vigente. Também não escolhe qual frase de Decoz fecharia o segundo desafio. Essas faixas permanecem contexto documental. A fronteira dos Ciclos de Vida, inclusive 1.º de março, e as idades dos Pináculos não entram nestes casos.
+
+Data incompleta ou inválida não produz Desafios.
+
+### Trilha
+
+A trilha futura registra os quatro números, as reduções até um dígito, a marca de que 0 é resultado e a marca de que o terceiro é o principal. Não registra idade, dia de fronteira nem vigente.
+
+| Caso | Regra registrada | Resultados | Principal | Idade, fronteira e vigente |
+| --- | --- | --- | --- | --- |
+| TC-CHAL-1987 | Página atual. Dia 22 reduzido a 4 só no desafio. O Caminho continua 3 | 3, 3, 0, 6 | D3 = 0 | Não se determina. O campo não é preenchido |
+| TC-CHAL-1962 | Página atual. Exemplo publicado | 4, 6, 2, 2 | D3 = 2 | Não se determina. O campo não é preenchido |
+| TC-CHAL-1936 | Página atual. Exemplo publicado com zero | 2, 2, 0, 0 | D3 = 0 | Não se determina. O campo não é preenchido |
+| TC-CHAL-1991 | Números do relatório de 2003. As idades impressas não entram | 0, 5, 5, 5 | D3 = 5 | Não se determina. O campo não é preenchido |
+| TC-CHAL-1984 | Página atual. Dia 11 e ano 22 reduzidos antes da subtração | 3, 2, 1, 1 | D3 = 1 | Não se determina. O campo não é preenchido |
+
+## Resultados de P14
+
+Aceitos em [0026](../decisions/0026-ano-pessoal.md). Especificação documental. Nenhum número entrou no motor. A trilha canônica é a soma integral do mês, do dia e do ano de referência. O Número de Sol e a redução das partes antes da soma aparecem abaixo só como comparação: o dígito pode coincidir, e essas trilhas não são o cálculo. 11, 22 e 33 seguem até um dígito. Não há Ano Pessoal vigente nem cúspide preenchida. A consulta anterior ao ano de nascimento não produz número, e essa recusa é de produto.
+
+### Números
+
+| Caso | Mês | Dia | Ano de referência | Soma | Etapas | Resultado | Origem |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TC-PY-2026-MAY15 | 5 | 15 | 2026 | 2046 | 12, depois 3 | 3 | Publicada. Página atual de leitura. 15 de maio de 2026 |
+| TC-PY-2026-APR12 | 4 | 12 | 2026 | 2042 | 8 | 8 | O dígito 8 está publicado pela página de previsão, pela trilha do Número de Sol. A soma integral é a trilha aceita |
+| TC-PY-1999-MAY12 | 5 | 12 | 1999 | 2016 | 9 | 9 | O dígito 9 está publicado pela página do software, com as partes já reduzidas. A soma integral é a trilha aceita |
+| TC-PY-2025-MAY15 | 5 | 15 | 2025 | 2045 | 11, depois 2 | 2 | A página do Número de Sol publica `2027 → 11 → 2` para o Sol 2 em 2025. Maio 15 é o Sol 2 dessa página. O 11 não fica |
+| TC-PY-1380-MAY14 | 5 | 14 | 1380 | 1399 | 22, depois 4 | 4 | Aplicação da redução aceita. O 22 não fica. Não é exemplo publicado |
+| TC-PY-6970-FEB27 | 2 | 27 | 6970 | 6999 | 33, depois 6 | 6 | Aplicação da redução aceita. O 33 não fica. Não é exemplo publicado |
+| TC-PY-1996-FEB08 | 2 | 8 | 1996 | 2006 | 8 | 8 | Aplicação da soma integral para o ano civil 1996. O período de aniversário a aniversário não é o resultado |
+| TC-PY-2026-FEB29 | 2 | 29 | 2026 | 2057 | 14, depois 5 | 5 | Aplicação. 29 de fevereiro entra como mês 2 e dia 29. Não há deslocamento para 1.º de março |
+
+`2026` abreviado para `26`, no caso de 15 de maio, daria `5 + 15 + 26 = 46 → 10 → 1`. Esse 1 não é o Ano Pessoal. O ano aceito é 2026, e o resultado é 3.
+
+No caso de 15 de maio de 2026, a trilha do Número de Sol é `20 → 2` e `2 + 2026 = 2028 → 12 → 3`. A trilha das partes é mês 5, dia 6, ano `10 → 1`, total `12 → 3`. As duas chegam a 3. A trilha gravada é `2046 → 12 → 3`.
+
+A leitura de Machado para 8 de fevereiro e o ano de interesse 1996 também chega ao dígito 8, por `8 + 2 + 7 = 17 → 8`, no período de 08/02/1996 a 08/02/1997. Esse período e essa trilha não são o resultado.
+
+### O que a apresentação não preenche
+
+A ADR 0026 não escolhe 1.º de janeiro, aniversário, duração de cúspide, 29 de fevereiro como fronteira, hora nem fuso. Também não escolhe um Ano Pessoal vigente. A sobreposição descrita por Decoz permanece contexto.
+
+Para nascimento em 1987, o ano de referência 1986 não é oferecido. A fórmula não é executada nessa consulta. O ano 1987 é oferecido. A validação do intervalo é independente da soma.
+
+Data incompleta ou inválida não produz Ano Pessoal.
+
+### Trilha
+
+A trilha futura registra mês, dia, ano de referência, soma original, etapas e dígito. Não registra vigente, cúspide, hora nem fuso.
+
+| Caso | Regra registrada | Resultado | Vigente e cúspide |
+| --- | --- | --- | --- |
+| TC-PY-2026-MAY15 | Soma integral publicada | 3 | Não se determina. O campo não é preenchido |
+| TC-PY-2026-APR12 | Soma integral. O dígito publicado coincide | 8 | Não se determina. O campo não é preenchido |
+| TC-PY-1999-MAY12 | Soma integral. O dígito publicado coincide | 9 | Não se determina. O campo não é preenchido |
+| TC-PY-2025-MAY15 | O 11 da redução segue para 2 | 2 | Não se determina. O campo não é preenchido |
+| TC-PY-1380-MAY14 | O 22 da redução segue para 4 | 4 | Não se determina. O campo não é preenchido |
+| TC-PY-6970-FEB27 | O 33 da redução segue para 6 | 6 | Não se determina. O campo não é preenchido |
+| TC-PY-1996-FEB08 | Ano civil 1996. O aniversário não delimita o resultado | 8 | Não se determina. O campo não é preenchido |
+| TC-PY-2026-FEB29 | Dia 29 entra na soma. Não há regra especial de fronteira | 5 | Não se determina. O campo não é preenchido |
+
+## Resultados de P15
+
+Aceitos em [0027](../decisions/0027-mes-pessoal-e-dia-pessoal.md). Especificação documental. Nenhum número entrou no motor. A trilha é a soma longa. A forma curta coincide no dígito e não é o cálculo. Dezembro entra como 12. A apresentação que reduz 12 a 3 antes da soma não é a trilha. 11, 22 e 33 seguem até um dígito. Não há vigente nem cúspide individual. A data consultada segue a ADR 0018. A janela a partir do ano de nascimento é restrição de produto da ADR 0026. Dentro de 1987, um mês anterior a 22 de janeiro continua no intervalo oferecido. O Caminho de `1987-01-22` continua 3 e não entra.
+
+O Ano Pessoal dessa data é o da ADR 0026: 2026 dá `2049 → 15 → 6`; 2027 dá `2050 → 7`.
+
+### Meses
+
+| Caso | Conta longa | Forma curta, só comparação | Dígito |
+| --- | --- | --- | --- |
+| TC-PM-1987-2026-10 | `1 + 22 + 2026 + 10 = 2059 → 16 → 7` | `6 + 10 = 16 → 7` | 7 |
+| TC-PM-1987-2026-11 | `2060 → 8` | `6 + 11 = 17 → 8` | 8 |
+| TC-PM-1987-2026-12 | `1 + 22 + 2026 + 12 = 2061 → 9` | `6 + 12 = 18 → 9` | 9 |
+| TC-PM-1987-2027-01 | `1 + 22 + 2027 + 1 = 2051 → 8` | `7 + 1 = 8` | 8 |
+
+Dezembro é 9 e janeiro seguinte é 8. Reduzir 12 a 3 daria `6 + 3 = 9` e `2052 → 9`. O dígito coincide. A trilha aceita guarda 12 e `2061`.
+
+### Dias de dezembro de 2026
+
+O Mês Pessoal é 9. A soma longa parte de 2061.
+
+| Dia | Forma curta, só comparação | Soma longa | Dígito |
+| --- | --- | --- | --- |
+| 1 | `9 + 1 = 10 → 1` | `2062 → 10 → 1` | 1 |
+| 2 | `11 → 2` | `2063 → 11 → 2` | 2 |
+| 9 | `18 → 9` | `2070 → 9` | 9 |
+| 10 | `19 → 10 → 1` | `2071 → 10 → 1` | 1 |
+| 11 | `20 → 2` | `2072 → 11 → 2` | 2 |
+| 13 | `22 → 4` | `2074 → 13 → 4` | 4 |
+| 22 | `31 → 4` | `2083 → 13 → 4` | 4 |
+| 24 | `33 → 6` | `2085 → 15 → 6` | 6 |
+| 29 | `38 → 11 → 2` | `2090 → 11 → 2` | 2 |
+| 30 | `39 → 12 → 3` | `2091 → 12 → 3` | 3 |
+| 31 | `40 → 4` | `2092 → 13 → 4` | 4 |
+
+31 de dezembro de 2026 é 4. 1.º de janeiro de 2027 é `2052 → 9`. A sequência não continua em 5.
+
+`2026-02-29` não produz Dia Pessoal: não é data válida na ADR 0018. `2024-02-29` é data válida e entra como mês 2 e dia 29, sem cúspide especial.
+
+A aplicação do artigo de Berzoti de 27 de julho a dezembro de 2026, com o Caminho 3, daria 7. Esse 7 não é o resultado. O resultado é 9.
+
+### Trilha
+
+| Caso | Regra registrada | Resultado | Vigente e cúspide |
+| --- | --- | --- | --- |
+| TC-PM-1987-2026-10 | Soma longa. Outubro entra como 10. O 16 segue | 7 | Não se determina. O campo não é preenchido |
+| TC-PM-1987-2026-11 | Soma longa. Novembro entra como 11 | 8 | Não se determina. O campo não é preenchido |
+| TC-PM-1987-2026-12 | Soma longa. Dezembro entra como 12, não como 3 | 9 | Não se determina. O campo não é preenchido |
+| TC-PM-1987-2027-01 | Janeiro não continua a sequência de dezembro | 8 | Não se determina. O campo não é preenchido |
+| TC-PD-1987-2026-12-02 | O 11 da forma curta segue para 2 | 2 | Não se determina. O campo não é preenchido |
+| TC-PD-1987-2026-12-13 | O 22 da forma curta segue para 4. A soma longa passa por 13 | 4 | Não se determina. O campo não é preenchido |
+| TC-PD-1987-2026-12-24 | O 33 da forma curta segue para 6. A soma longa passa por 15 | 6 | Não se determina. O campo não é preenchido |
+| TC-PD-1987-2026-12-31 | O dia 31 entra inteiro | 4 | Não se determina. O campo não é preenchido |
+
+## Resultados de P16
+
+Aceitos em [0028](../decisions/0028-recorte-do-trimestre.md). Especificação documental. Nenhum número entrou no motor. O trimestre não tem dígito. Cada mês conserva o Mês Pessoal da ADR 0027. A pessoa escolhe o ano civil e um dos quatro períodos. A data atual não preenche a escolha. Não há vigente. Ano anterior ao nascimento não é oferecido. O ano de nascimento é oferecido, inclusive antes do aniversário.
+
+### Períodos
+
+| Índice | Meses civis | Números dos meses |
+| --- | --- | --- |
+| 1 | Janeiro, fevereiro, março | 1, 2, 3 |
+| 2 | Abril, maio, junho | 4, 5, 6 |
+| 3 | Julho, agosto, setembro | 7, 8, 9 |
+| 4 | Outubro, novembro, dezembro | 10, 11, 12 |
+
+Dezembro permanece 12 na trilha de cada Mês Pessoal. O índice 4 não soma 10, 11 e 12.
+
+### `1987-01-22`, escolha explícita
+
+O Ano Pessoal de 2026 é 6. Os meses de outubro, novembro e dezembro já estão aceitos em P15: 7, 8 e 9.
+
+| Caso | Escolha | Meses | Dígitos | O que não é resultado |
+| --- | --- | --- | --- | --- |
+| TC-Q-1987-2026-4 | Quarto trimestre de 2026 | 10, 11, 12 | 7, 8, 9 | `7 + 8 + 9 = 24 → 6` |
+| TC-Q-1987-2026-1 | Primeiro trimestre de 2026 | 1, 2, 3 | 7, 8, 9 | `2050 → 7`, `2051 → 8`, `2052 → 9`. A soma dos três dígitos não é gravada |
+| TC-Q-1987-2027-1 | Primeiro trimestre de 2027 | 1, 2, 3 | 8, 9, 1 | Janeiro já aceito: `2051 → 8`. Fevereiro `2052 → 9`. Março `2053 → 10 → 1` |
+| TC-Q-1987-1986-4 | Quarto trimestre de 1986 | Nenhum | Sem número | Ano anterior ao nascimento. A recusa é a da ADR 0026 |
+| TC-Q-1987-1987-1 | Primeiro trimestre de 1987 | 1, 2, 3 | Oferecido | Inclui janeiro, antes do aniversário em 22 de janeiro. A janela é a da ADR 0027 |
+
+Os dígitos de 1987 no primeiro trimestre desse ano de nascimento são `1 + 22 + 1987 + mês`. Janeiro: `2011 → 4`. Fevereiro: `2012 → 5`. Março: `2013 → 6`. São aplicações da ADR 0027. Não são número de trimestre.
+
+Uma consulta cuja data corrente caia em outubro, novembro ou dezembro de 2026 continua sem trimestre até a pessoa escolher. A data corrente não preenche TC-Q-1987-2026-4.
+
+### 15 de maio, escolha explícita em 2026
+
+O Ano Pessoal aceito é 3. O segundo trimestre civil é abril, maio e junho: `2050 → 7`, `2051 → 8`, `2052 → 9`.
+
+| Caso | O que a pessoa escolhe | Dígitos | Leitura rejeitada |
+| --- | --- | --- | --- |
+| TC-Q-MAY15-2026-2 | Segundo trimestre de 2026 | 7, 8, 9 | Três meses desde maio seriam 8, 9 e 1. Essa leitura não é o resultado |
+| TC-Q-MAY15-2026-COMPRA | Nenhuma. Compra em março não escolhe período | Sem número de trimestre | Março, abril e maio, 6, 7 e 8, não formam um trimestre civil e não entram pela data de compra |
+
+`7 + 8 + 9 = 24 → 6` não é gravado. Agosto de 2026, no terceiro trimestre, passa por 11 e fica 2, pela ADR 0027. O 11 não é resultado do trimestre.
+
+### 29 de fevereiro
+
+Para mês 2 e dia 29, o Ano Pessoal de 2026 é 5. O primeiro trimestre civil de 2026 é janeiro `2058 → 6`, fevereiro `2059 → 7` e março `2060 → 8`. Fevereiro permanece no primeiro trimestre. 2026 não é bissexto: `2026-02-29` não é data válida na ADR 0018 e não produz Dia Pessoal. Isso não move fevereiro. Em 2024, fevereiro também é o mês 2 do primeiro trimestre. Não há hora, fuso nem deslocamento para 1.º de março.
+
+### Trilha
+
+| Caso | Regra registrada | Resultado do trimestre | Vigente e seletor automático |
+| --- | --- | --- | --- |
+| TC-Q-1987-2026-4 | Três Meses Pessoais já aceitos. Sem soma | Os dígitos 7, 8 e 9, separados | Não se determina. A data atual não escolhe |
+| TC-Q-1987-2026-1 | Três somas longas. Sem soma entre elas | Os dígitos 7, 8 e 9, separados | Não se determina. A data atual não escolhe |
+| TC-Q-1987-1986-4 | Ano anterior ao nascimento | Sem número | Não se determina |
+| TC-Q-MAY15-2026-2 | Trimestre civil. A janela desde o aniversário não entra | Os dígitos 7, 8 e 9, separados | Não se determina. Compra e aniversário não escolhem |
+| TC-Q-FEB29-2026-1 | Fevereiro permanece no primeiro trimestre | Os dígitos 6, 7 e 8, separados | Não se determina. 29 de fevereiro não move o período |
 
 ## Inventário e redução dos três indicadores
 
@@ -755,7 +959,12 @@ Nomes compostos não são reduzidos por palavra. `Fabio Santos Costa` permanece 
 | TC-CYCLE-LP6, `1984-02-29` | Ano bissexto usa 29 de fevereiro. Ano comum usa 1.º de março. 28 de fevereiro permanece no ciclo anterior | O motor permanece `pending`. A data 1.º de março é convenção aprovada, não frase de Decoz |
 | TC-CYCLE-LP1, TC-CYCLE-LP2, TC-CYCLE-LP33, TC-CYCLE-LP6 | A trilha registra a regra de duração, `T` e o dia de calendário de cada fronteira | O motor permanece `pending`. Estes campos não estão implementados |
 | TC-CYCLE-INCOMPLETE, TC-CYCLE-INVALID | Data incompleta ou inválida não gera ciclos nem `T`, e não invalida o nome | O motor permanece `pending` |
-| TC-PIN-1984, TC-PIN-1949, TC-PIN-2002 | Os quatro números e as idades da fórmula seguem a ADR 0022. 11, 22 e 33 permanecem. A duração reduz o Caminho mestre. O dia da transição não é preenchido | O motor permanece `pending`. Estes números não estão implementados. A ausência de 33 em P3 não é invariante |
+| TC-PIN-1984, TC-PIN-1949, TC-PIN-2002 | Os quatro números e as idades da fórmula seguem a ADR 0022. 11, 22 e 33 permanecem. A duração reduz o Caminho mestre. A ADR 0025 apresenta os marcos e não preenche vigente nem dia de transição | O motor permanece `pending`. Estes números não estão implementados. A ausência de 33 em P3 não é invariante |
+| TC-CHAL-1987, TC-CHAL-1962, TC-CHAL-1936, TC-CHAL-1991, TC-CHAL-1984 | Os quatro números seguem a ADR 0023. 11, 22 e 33 são reduzidos antes da subtração. Zero é resultado. A ADR 0024 identifica o terceiro como principal e não preenche vigente nem idade | O motor permanece `pending`. Estes números não estão implementados |
+| TC-PY-2026-MAY15, TC-PY-2026-APR12, TC-PY-1999-MAY12, TC-PY-2025-MAY15, TC-PY-1380-MAY14, TC-PY-6970-FEB27, TC-PY-1996-FEB08, TC-PY-2026-FEB29 | O dígito segue a soma integral da ADR 0026. 11, 22 e 33 não ficam. Não há vigente nem cúspide. Abreviar o ano não é o cálculo | O motor permanece `pending`. Estes números não estão implementados. A janela a partir do ano de nascimento é restrição de produto |
+| TC-PM-1987-2026-10, TC-PM-1987-2026-11, TC-PM-1987-2026-12, TC-PM-1987-2027-01, TC-PD-1987-2026-12-02, TC-PD-1987-2026-12-13, TC-PD-1987-2026-12-24, TC-PD-1987-2026-12-31 | O dígito segue a soma longa da ADR 0027. Dezembro entra como 12. 11, 22 e 33 não ficam. Não há vigente nem cúspide. `2026-02-29` não produz número | O motor permanece `pending`. Estes números não estão implementados. A janela do ano é restrição de produto |
+| TC-Q-1987-2026-4, TC-Q-1987-2026-1, TC-Q-1987-2027-1, TC-Q-1987-1987-1, TC-Q-MAY15-2026-2, TC-Q-FEB29-2026-1 | Três Meses Pessoais do trimestre civil escolhido, pela ADR 0028. Não há soma nem número trimestral. Fevereiro permanece no primeiro trimestre | O motor permanece `pending`. Estes agrupamentos não estão implementados. A data atual, o aniversário e a compra não escolhem o período |
+| TC-Q-1987-1986-4, TC-Q-MAY15-2026-COMPRA | Ano anterior ao nascimento não é oferecido. Três meses desde a compra não são trimestre | O motor permanece `pending`. A recusa é de produto e de apresentação |
 | Snapshot de P19 | Os campos obrigatórios estão decididos, inclusive a raiz não aplicada e a trilha dos Pináculos sem dia de transição | P20, o formato da versão, e a persistência |
 
-P13, P14, P15, P16, P17 e P18 não têm resultado numérico esperado. P17 continua sem o dia em que o pináculo vigora. P5, P6, P10, P11, P12 e P19 têm a regra e a trilha. P20 não tem o formato da versão.
+P16 não tem resultado numérico próprio: a ADR 0028 agrupa três dígitos de Mês Pessoal e não os soma. P18 não tem texto. P14 tem o dígito do ano civil consultado, pela ADR 0026, e não tem vigente nem cúspide. P15 tem o dígito do mês civil e do dia civil, pela ADR 0027, e não tem vigente nem cúspide individual. P17 está resolvida na apresentação: os Desafios não têm vigente, pela ADR 0024, e os Pináculos não têm vigente, pela ADR 0025. P5, P6, P10, P11, P12, P13, P14, P15, P16 e P19 têm a regra e a trilha. P20 não tem o formato da versão.

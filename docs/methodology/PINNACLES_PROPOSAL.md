@@ -75,4 +75,4 @@ A ADR 0022, a especificação e os casos de teste foram escritos com a aprovaç�
 - Implementar cálculo ou mudar `METHODOLOGY_STATUS`.
 - Liberar `assertMethodologyApproved()`.
 - P13 a P18 e P20. P17 continua esperando o dia exato e a decisão dos desafios.
-- Texto de interpretação dos Pináculos.
+- Texto de interpretação dos Pináculos. A pesquisa de 08/12/2026 está em [PINNACLES_SOURCE_RESEARCH_2026-12-08.md](PINNACLES_SOURCE_RESEARCH_2026-12-08.md). Os números 1 a 9 e 11 foram aprovados em 08/12/2026 na versão 0.5 de [PINNACLES_ENTRIES_PROPOSAL.md](PINNACLES_ENTRIES_PROPOSAL.md). O registro é [PINNACLES_ENTRIES_DECISION_RECORD.md](PINNACLES_ENTRIES_DECISION_RECORD.md). Essa aprovação não inclui 22 nem 33 e não muda esta regra.

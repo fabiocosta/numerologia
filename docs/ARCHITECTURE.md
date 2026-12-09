@@ -37,9 +37,8 @@ Cache Components e React Compiler ficaram desligados. O produto terá dados pess
 
 Não foram instaladas, de propósito:
 
-- Cliente ou ORM de PostgreSQL
+- ORM de PostgreSQL (o acesso usa `pg` com SQL versionado)
 - Provedor de pagamento
-- Biblioteca de PDF
 - Cliente de IA
 - Biblioteca de internacionalização
 - Supabase ou outro backend hospedado
@@ -53,7 +52,7 @@ src/
   app/                         interface Next.js, fina
   domains/
     numerology/
-      engine/                  cálculo determinístico, hoje bloqueado
+      engine/                  API pública bloqueada; cálculo interno não exportado
       interpretation/          textos, separados do cálculo
       reports/                 carimbo de versão do relatório
     integration-notebook/      Caderno privado
@@ -83,7 +82,7 @@ Dentro de um domínio, os arquivos de produção usam import sem extensão, como
 
 ## Motor, interpretação e relatório
 
-`assertMethodologyApproved()` lança `MethodologyNotApprovedError` enquanto a metodologia estiver pendente. Não existe função de cálculo exportada.
+`assertMethodologyApproved()` lança `MethodologyNotApprovedError` enquanto a metodologia estiver pendente. Não existe função de cálculo exportada. A decisão [0031](decisions/0031-implementacao-interna-do-motor.md) autoriza o código em `engine/internal` para os sete indicadores do MVP. Esse código não é importado pela aplicação, e `METHODOLOGY_STATUS` continua `pending`.
 
 `findInterpretation()` devolve `null`. O catálogo está vazio.
 
@@ -118,9 +117,11 @@ O PostgreSQL previsto é exclusivo:
 
 `turbopack.root` aponta para esta pasta. Assim um `yarn.lock` que exista no diretório do usuário não entra na resolução do Next.js.
 
-A aplicação não abre conexão. Dados pessoais não são persistidos. Autenticação ainda não existe, então nenhuma tela pede nome, data de nascimento ou registro de caderno.
+A aplicação abre conexão PostgreSQL via `DATABASE_URL` (cliente `pg`, sem ORM). O esquema comercial está em `db/migrations/`. Operação local: [OPS_POSTGRES.md](OPS_POSTGRES.md). Testes unitários usam persistência em memória.
 
-Segredos reais ficam fora do Git. `.env.example` é a única exceção, e só documenta o banco local.
+Contas, sessões, análises de demonstração, pedidos e auditoria administrativa são persistidos. O gate metodológico continua fechado: a aplicação não entrega cálculos pessoais reais.
+
+Segredos reais ficam fora do Git. `.env.example` é a única exceção, e só documenta o banco local e as variáveis de auth/comércio.
 
 O Caderno nasce privado, com autora `user`. `assertUserAuthored()` rejeita qualquer outro autor, inclusive um assistente.
 
@@ -128,7 +129,7 @@ O Caderno nasce privado, com autora `user`. `assertUserAuthored()` rejeita qualq
 
 `npm test` usa `node --test`. O pacote não declara `"type": "module"` porque o template do Next.js não usa esse campo; o script de teste apenas silencia o aviso correspondente do Node. Os testes cobrem invariantes já decididas: motor bloqueado, catálogo vazio, carimbo de versão, privacidade do caderno, moedas, ausência de provedor e ligação do produto trimestral.
 
-Eles não cobrem aritmética numerológica, porque essa aritmética não existe ainda.
+Os testes do motor interno cobrem os casos documentados dos sete indicadores. A aplicação continua sem receber número.
 
 ## Comandos
 
@@ -143,14 +144,10 @@ docker compose up -d
 
 ## Decisões pendentes
 
-- Acesso ao PostgreSQL: SQL direto ou biblioteca, ainda sem escolha
-- Autenticação e sessão
-- Provedor de pagamento por moeda
-- Geração de PDF
+- Provedor de pagamento por moeda (hoje o pagamento é externo + confirmação manual)
 - Rotas de idioma
 - Biblioteca de i18n, se for necessária
 - Hospedagem
-- Preços
 - Retenção e exclusão de dados pessoais
 - Provedor de IA e o contrato do texto enviado pela pessoa
 - Todas as pendências de [METHODOLOGY_SPEC.md](METHODOLOGY_SPEC.md)

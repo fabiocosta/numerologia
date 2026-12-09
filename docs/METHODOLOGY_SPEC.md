@@ -2,7 +2,7 @@
 
 Status geral: **a metodologia não está aprovada por completo**. O motor permanece `pending`. Não há cálculo implementado.
 
-Há regras aceitas de fonte do nome, de normalização, da tabela A–Z, de vogais e consoantes, de redução de Expressão, Alma e Personalidade, da data de nascimento, do Caminho de Vida, do Dia de Nascimento, dos Ciclos de Vida e dos Pináculos. Desafios continuam sem política. Este documento contém a regra dos três indicadores do nome, da data, do Caminho de Vida, do Dia de Nascimento, dos Ciclos de Vida e dos Pináculos. Não contém a fórmula dos indicadores ainda pendentes. O código em `src/domains/numerology/engine` recusa qualquer cálculo enquanto `METHODOLOGY_STATUS` for `pending`. Uma decisão aceita não autoriza implementar o indicador enquanto esse status for `pending`.
+Há regras aceitas de fonte do nome, de normalização, da tabela A–Z, de vogais e consoantes, de redução de Expressão, Alma e Personalidade, da data de nascimento, do Caminho de Vida, do Dia de Nascimento, dos Ciclos de Vida, dos Pináculos, dos Desafios, do Ano Pessoal, do Mês Pessoal, do Dia Pessoal e do recorte do trimestre. Este documento contém a regra dos três indicadores do nome, da data, do Caminho de Vida, do Dia de Nascimento, dos Ciclos de Vida, dos Pináculos, dos Desafios, do Ano Pessoal, do Mês Pessoal, do Dia Pessoal e do trimestre civil. Não contém a fórmula dos indicadores ainda pendentes. O código em `src/domains/numerology/engine` recusa qualquer cálculo enquanto `METHODOLOGY_STATUS` for `pending`. Uma decisão aceita não autoriza implementar o indicador enquanto esse status for `pending`.
 
 Quando uma regra for escolhida, ela entra aqui com a redação exata e ganha uma decisão em [decisions](decisions/README.md). Só depois disso o motor pode implementá-la, com testes que cubram a regra escrita — e não uma variação próxima.
 
@@ -27,11 +27,18 @@ Quando uma regra for escolhida, ela entra aqui com a redação exata e ganha uma
 - O Caminho de Vida reduz dia, mês e ano em separado, preserva 11, 22 e 33 em cada componente e na soma, e soma os valores preservados. Ver [0019](decisions/0019-caminho-de-vida.md).
 - O Dia de Nascimento é independente do Caminho. Reduz o dia até 11, 22 ou um algarismo. 33 não entra na lista. O dia original não é um segundo resultado. Ver [0020](decisions/0020-dia-de-nascimento.md).
 - Os Ciclos de Vida são três: mês, dia e ano. 11 e 22 permanecem. 33 segue para 6. A duração é a tabela da decisão [0021](decisions/0021-ciclos-de-vida.md). O ciclo seguinte começa no aniversário da idade de transição. Em 29 de fevereiro, ano comum, começa em 1.º de março.
-- Há quatro Pináculos: mês + dia, dia + ano, a soma desses dois resultados e mês + ano. 11, 22 e 33 permanecem nos componentes e nos resultados. Na duração, o Caminho mestre entra reduzido. O dia da transição permanece em aberto. Ver [0022](decisions/0022-pinaculos.md).
+- Há quatro Pináculos: mês + dia, dia + ano, a soma desses dois resultados e mês + ano. 11, 22 e 33 permanecem nos componentes e nos resultados. Na duração, o Caminho mestre entra reduzido. O MVP apresenta os marcos `T`, `T + 9` e `T + 18` e não determina o Pináculo vigente. Ver [0022](decisions/0022-pinaculos.md) e [0025](decisions/0025-temporalidade-dos-pinaculos.md).
+- Há quatro Desafios: |mês − dia|, |dia − ano|, a diferença absoluta desses dois e |mês − ano|. Mês, dia e ano entram como um dígito, e 11, 22 e 33 também. Zero é resultado. O MVP apresenta os quatro números e identifica o terceiro como principal. Não há desafio vigente por idade. As referências aproximadas de idade estão na decisão [0030](decisions/0030-apresentacao-interpretativa-das-faixas-dos-desafios.md) e não selecionam um desafio. Ver [0023](decisions/0023-desafios.md) e [0024](decisions/0024-temporalidade-dos-desafios.md).
+- O Ano Pessoal é a soma integral do mês de nascimento, do dia de nascimento e do ano de referência, reduzida a um dígito de 1 a 9. 11, 22 e 33 seguem para 2, 4 e 6. O ano de referência tem quatro algarismos e não é abreviado. O MVP mostra o número desse ano civil e não determina um Ano Pessoal vigente. A consulta a partir do ano de nascimento é restrição de produto. Ver [0026](decisions/0026-ano-pessoal.md).
+- O Mês Pessoal soma a essa conta o mês civil inteiro, de 1 a 12, com dezembro como 12. O Dia Pessoal soma também o dia civil inteiro, de uma data válida na decisão [0018](decisions/0018-data-de-nascimento.md). Os dois reduzem a um dígito de 1 a 9. 11, 22 e 33 seguem. O MVP mostra o número do mês e do dia consultados, sem vigente e sem cúspide individual. A janela a partir do ano de nascimento é a mesma restrição de produto. Ver [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md).
+- O relatório de Ciclos agrupa três Meses Pessoais num trimestre civil escolhido pela pessoa: janeiro–março, abril–junho, julho–setembro ou outubro–dezembro. Não há número de trimestre, soma nem vigente. A data atual não seleciona o período. 29 de fevereiro não move fevereiro. Ver [0028](decisions/0028-recorte-do-trimestre.md).
+- A política editorial organiza os textos por metodologia, versão, tema, número e idioma. Cada indicador tem texto próprio. Mestre preservado tem texto próprio. Vazio e incompleto não recebem número. Quatro textos do lote-piloto de 07/12/2026, o Caminho de Vida 11 da versão 0.5 e os Caminhos de Vida 2, 4, 6, 22 e 33 aprovados em 08/12/2026 estão aprovados e não publicados. As versões desses cinco Caminhos estão em [LIFE_PATHS_BATCH_2_DECISION_RECORD.md](methodology/LIFE_PATHS_BATCH_2_DECISION_RECORD.md). No mesmo dia foram aprovados os Pináculos 1 a 9 e 11 na versão 0.5, em [PINNACLES_ENTRIES_DECISION_RECORD.md](methodology/PINNACLES_ENTRIES_DECISION_RECORD.md). Os Pináculos 22 e 33 não foram aprovados. Em 09/12/2026 foram aprovados os Caminhos de Vida 1 e 3 na versão 0.1 e, no mesmo dia, o Caminho de Vida 5 na revisão 01, o Caminho de Vida 8 na revisão 02 e o Caminho de Vida 9 na versão 0.1, em [LIFE_PATHS_BATCH_3_DECISION_RECORD.md](methodology/LIFE_PATHS_BATCH_3_DECISION_RECORD.md). O catálogo continua vazio. `METHODOLOGY_STATUS` permanece `pending`. Ver [0029](decisions/0029-politica-editorial.md).
 
 ## Como liberar o motor
 
 O motor só deixa de lançar `MethodologyNotApprovedError` quando todas as pendências que alimentam o produto em implementação estiverem escritas, revisadas e registradas como decisão aceita. Aprovar um item não autoriza implementar os outros.
+
+O primeiro recorte comercial, de 08/12/2026, está em [MVP_SCOPE.md](MVP_SCOPE.md). Ele escolhe quais indicadores entram na primeira entrega. Não apaga as regras aceitas dos indicadores adiados, não altera fórmula e não muda `METHODOLOGY_STATUS`.
 
 ## Índice das pendências
 
@@ -49,12 +56,14 @@ O motor só deixa de lançar `MethodologyNotApprovedError` quando todas as pend�
 | P10 | Dia de nascimento | Mapa | Resolvida |
 | P11 | Ciclos de vida | Mapa | Resolvida |
 | P12 | Pináculos | Mapa e Ciclos | Resolvida |
-| P13 | Desafios | Mapa e Ciclos | Pendente |
-| P14 | Ano pessoal | Ciclos | Pendente |
-| P15 | Mês pessoal | Ciclos | Pendente |
-| P16 | Recorte do trimestre | Ciclos | Pendente |
-| P17 | Pináculo e desafio vigentes | Ciclos | Pendente |
-| P18 | Interpretação integrada e síntese | Mapa e Ciclos | Pendente |
+| P13 | Desafios | Mapa e Ciclos | Resolvida |
+| P14 | Ano pessoal | Ciclos | Resolvida |
+| P15 | Mês pessoal e dia pessoal | Ciclos | Resolvida |
+| P16 | Recorte do trimestre | Ciclos | Resolvida |
+| P17 | Pináculo e desafio vigentes | Ciclos | Resolvida |
+| P18 | Política editorial | Mapa e Ciclos | Resolvida na política |
+| P18-A | Catálogo individual | Mapa e Ciclos | Pendente. Trinta e seis textos editoriais aprovados e não publicados: cinco do lote-piloto, cinco Caminhos do lote 2, os Caminhos 1, 3 e 9 da versão 0.1, o Caminho 5 da revisão 01, o Caminho 8 da revisão 02, dez Pináculos da versão 0.5 e onze Expressões da versão 0.1. A Expressão 7 está no lote-piloto. O primeiro lançamento usa 80 dessas chaves, contadas em [MVP_SCOPE.md](MVP_SCOPE.md). Inventário em [REMAINING_ENTRIES_INVENTORY.md](methodology/REMAINING_ENTRIES_INVENTORY.md). Catálogo vazio |
+| P18-B | Interpretação integrada e síntese | Mapa e Ciclos | Pendente, sem especificação |
 | P19 | Trilha de auditoria do cálculo | Mapa e Ciclos | Resolvida |
 | P20 | Esquema de versão | Mapa e Ciclos | Pendente |
 
@@ -115,7 +124,7 @@ Y sem confirmação deixa Alma e Personalidade em `incomplete`. `incomplete` nã
 
 ## P4. Redução numérica e números mestres
 
-Status: parcial. Decisões em [0011](decisions/0011-reducao-por-indicador.md), [0016](decisions/0016-reducao-expressao-alma-personalidade.md), [0019](decisions/0019-caminho-de-vida.md), [0020](decisions/0020-dia-de-nascimento.md), [0021](decisions/0021-ciclos-de-vida.md) e [0022](decisions/0022-pinaculos.md).
+Status: parcial. Decisões em [0011](decisions/0011-reducao-por-indicador.md), [0016](decisions/0016-reducao-expressao-alma-personalidade.md), [0019](decisions/0019-caminho-de-vida.md), [0020](decisions/0020-dia-de-nascimento.md), [0021](decisions/0021-ciclos-de-vida.md), [0022](decisions/0022-pinaculos.md), [0023](decisions/0023-desafios.md), [0026](decisions/0026-ano-pessoal.md) e [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md).
 
 Aceito para qualquer indicador que venha a ter política:
 
@@ -138,8 +147,8 @@ Indicador `empty` ou `incomplete` não entra nessa operação. `empty` não é 0
 
 Pendente, de propósito:
 
-- A política de desafios, ano pessoal e mês pessoal. Os Ciclos de Vida já têm a própria lista, na decisão [0021](decisions/0021-ciclos-de-vida.md): 11 e 22 permanecem, 33 segue para 6. Os Pináculos já têm a própria lista, na decisão [0022](decisions/0022-pinaculos.md): 11, 22 e 33 permanecem nos componentes e nos resultados, e o Caminho mestre é reduzido só na duração. Nenhuma dessas listas vem automaticamente de outra.
-- O que a política ainda aberta faz quando um mestre entra numa soma ou subtração seguinte. No Caminho de Vida, o componente entra com o valor preservado. Nos Pináculos, P3 soma os resultados finais preservados, e a duração reduz o Caminho mestre antes da subtração. O Dia de Nascimento não tem soma seguinte. Expressão, Alma e Personalidade também não têm. Desafios, ano pessoal e mês pessoal continuam sem essa decisão.
+- A política dos indicadores que ainda não têm lista própria. O Ano Pessoal, o Mês Pessoal e o Dia Pessoal já têm a própria lista, nas decisões [0026](decisions/0026-ano-pessoal.md) e [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md): a soma integral segue até um dígito, e 11, 22 e 33 também. Os Ciclos de Vida já têm a própria lista, na decisão [0021](decisions/0021-ciclos-de-vida.md): 11 e 22 permanecem, 33 segue para 6. Os Pináculos já têm a própria lista, na decisão [0022](decisions/0022-pinaculos.md): 11, 22 e 33 permanecem nos componentes e nos resultados, e o Caminho mestre é reduzido só na duração. Os Desafios já têm a própria lista, na decisão [0023](decisions/0023-desafios.md): mês, dia e ano viram um dígito antes da diferença, e 11, 22 e 33 também. Nenhuma dessas listas vem automaticamente de outra.
+- O que a política ainda aberta faz quando um mestre entra numa soma ou subtração seguinte. No Caminho de Vida, o componente entra com o valor preservado. Nos Pináculos, P3 soma os resultados finais preservados, e a duração reduz o Caminho mestre antes da subtração. Nos Desafios, 11, 22 e 33 são reduzidos antes da diferença. No Ano Pessoal, no Mês Pessoal e no Dia Pessoal, 11, 22 e 33 que apareçam na redução da soma seguem até um dígito e não são o resultado. O Dia de Nascimento não tem soma seguinte. Expressão, Alma e Personalidade também não têm.
 - A operação aritmética genérica não autoriza, sozinha, produzir o número de um indicador que ainda não tenha política escrita.
 
 ## P5. Data de nascimento
@@ -171,7 +180,7 @@ A montagem é por componentes. Soma de inteiros e soma de todos os algarismos n�
 
 `1987-01-22` tem Caminho 3, pela conta 22 + 1 + 7 = 30 → 3. `2018-11-29` tem Caminho 33. `1950-01-04` tem Caminho 11.
 
-Esta política não é a de Expressão, Alma e Personalidade. Não se estende a pináculos, desafios, ciclos, ano pessoal nem mês pessoal. Os Pináculos têm a política da decisão [0022](decisions/0022-pinaculos.md). Data incompleta ou inválida não produz Caminho.
+Esta política não é a de Expressão, Alma e Personalidade. Não se estende a pináculos, desafios, ciclos, ano pessoal nem mês pessoal. Os Pináculos têm a política da decisão [0022](decisions/0022-pinaculos.md). Os Desafios têm a política da decisão [0023](decisions/0023-desafios.md). Data incompleta ou inválida não produz Caminho.
 
 A trilha guarda a data recebida, a data normalizada, os componentes originais, a redução de cada um, o valor preservado de cada um, a soma intermediária, as etapas da redução final, a raiz não aplicada quando houver mestre, o resultado, o mestre quando houver, e as versões da metodologia e do cálculo. O formato dessas versões continua em P20.
 
@@ -312,13 +321,11 @@ O segundo pináculo dura nove anos. O terceiro dura nove anos. O quarto ocupa o 
 
 A página atual publica o Caminho 8 na idade 28. O livro de 2002 publica, para 15/05/1949 e Caminho 7, as idades 29, 38 e 47. O trecho consultado desse livro não determina a redução dos Caminhos mestres. A página atual determina. A regra desta seção é a da página atual.
 
-O livro de 2002 relaciona a mudança aos Anos Pessoais 9 e 1. Essa relação não é a regra operacional da transição. O Ano Pessoal continua em P14.
+O livro de 2002 relaciona a mudança aos Anos Pessoais 9 e 1. Essa relação não é a regra operacional da transição. O Ano Pessoal está na decisão [0026](decisions/0026-ano-pessoal.md) e não escolhe o dia desta transição.
 
-### O que permanece aberto
+### Apresentação
 
-O dia exato da transição. Se a fronteira operacional é o aniversário ou o ano civil. Se os nove anos são intervalos exatos entre aniversários. O nascimento em 29 de fevereiro. O horário de nascimento. O fuso horário. A cúspide do Ano Pessoal aplicada ao pináculo.
-
-A tabela, o aniversário e o 1.º de março dos Ciclos de Vida não fecham esses pontos. O pináculo vigente continua em P17.
+A decisão [0025](decisions/0025-temporalidade-dos-pinaculos.md) apresenta os quatro números e os marcos `T`, `T + 9` e `T + 18`. O MVP não determina nem exibe um Pináculo vigente. Não há transição automática, fronteira de calendário, regra de 29 de fevereiro, hora nem fuso para este indicador. A relação com os Anos Pessoais 9 e 1 permanece contexto e não governa a troca. O Ano Pessoal está na decisão [0026](decisions/0026-ano-pessoal.md) e não altera esta apresentação.
 
 ### Trilha
 
@@ -326,57 +333,137 @@ A trilha guarda a data de origem, as três partes, a sequência de cada reduçã
 
 ## P13. Desafios
 
-Status: pendente.
+Status: resolvida na estrutura matemática. Decisão em [0023](decisions/0023-desafios.md), aprovada pelo usuário em 2026-12-07. A proposta permanece em [CHALLENGES_PROPOSAL.md](methodology/CHALLENGES_PROPOSAL.md). A data vem da decisão [0018](decisions/0018-data-de-nascimento.md). Esta conta não altera o Caminho da decisão [0019](decisions/0019-caminho-de-vida.md) nem os Pináculos da decisão [0022](decisions/0022-pinaculos.md). Os Ciclos de Vida, na decisão [0021](decisions/0021-ciclos-de-vida.md), são outro indicador.
 
-Decidir quantos desafios existem, a expressão de cada um e o tratamento de resultado nulo ou de valores que P4 preservaria em outros cálculos. O desafio vigente de Ciclos depende desta decisão e de P17.
+Há quatro desafios, nesta ordem: |mês − dia|, |dia − ano|, a diferença absoluta desses dois resultados, e |mês − ano|. O terceiro é o principal. A fonte o descreve como presente durante toda a vida.
+
+Data incompleta ou inválida não produz os quatro números e não invalida os indicadores do nome.
+
+### Números
+
+Mês, dia e ano são reduzidos a um dígito antes das subtrações. Enquanto o valor atual for maior que 9, é substituído pela soma dos algarismos. 11 vira 2, 22 vira 4 e 33 vira 6, só neste operando. A diferença é absoluta. O resultado fica entre 0 e 8. Zero é resultado e não é `empty`.
+
+O dia 22 entra como 4. O dia 11 entra como 2. O ano 22 entra como 4.
+
+`1987-01-22` tem desafios 3, 3, 0 e 6. Essa conta é aplicação da regra. O Caminho dessa data continua 3. `1962-07-03` tem desafios 4, 6, 2 e 2. Os números são publicados. `1936-10-12` tem desafios 2, 2, 0 e 0. Os números são publicados, e os zeros são resultado. `1991-07-07` tem desafios 0, 5, 5 e 5. Os números são publicados. `1984-05-11` tem desafios 3, 2, 1 e 1. Essa conta é aplicação, com o dia 11 e o ano 22 já reduzidos. As etapas estão nos casos de teste.
+
+### O que a fonte publica sobre o significado
+
+A página atual de Decoz descreve 0 a 8. Essa descrição é referência documental. O texto do produto continua em P18.
+
+### Apresentação
+
+A decisão [0024](decisions/0024-temporalidade-dos-desafios.md) apresenta os quatro números e identifica o terceiro como principal. O MVP não determina nem exibe um desafio vigente por idade. Não há transição automática, fronteira de calendário, regra de 29 de fevereiro, hora nem fuso para este indicador. A trilha não guarda idade de início, idade de término nem dia de fronteira.
+
+A decisão [0030](decisions/0030-apresentacao-interpretativa-das-faixas-dos-desafios.md) acrescenta referências interpretativas. Elas não são períodos matemáticos, não marcam começo nem fim da conta e não escolhem um desafio.
+
+| Desafio | Referência interpretativa |
+| --- | --- |
+| Primeiro | Do nascimento até aproximadamente 30–35 anos |
+| Segundo | Aproximadamente dos 30–35 até os 55–60 anos |
+| Principal | Do nascimento até o fim da vida |
+| Quarto | Tende a ganhar maior expressão a partir de aproximadamente 55–60 anos |
+
+A faixa do segundo é síntese interpretativa das referências registradas na pesquisa. Não é fronteira cronológica expressa por Decoz. A referência do quarto indica maior expressão. Não é início matemático nem exclusividade.
+
+As idades são aproximadas. Não são limites rígidos nem transições obrigatórias. Um desafio não desaparece quando outro ganha expressão. Os quatro resultados permanecem no mapa. As influências podem se sobrepor. O principal permanece associado à vida inteira. As referências servem para contextualização, identificação e autorreflexão. A experiência individual pode não corresponder exatamente às faixas.
+
+A nota de apresentação é: «As faixas etárias apresentadas são referências aproximadas baseadas na metodologia numerológica adotada. Elas ajudam a contextualizar os possíveis períodos de maior expressão dos desafios, mas não representam limites rígidos ou transições obrigatórias. Cada pessoa vivencia esses aprendizados de maneira particular, e diferentes desafios podem se manifestar simultaneamente ao longo da vida.»
+
+Não se usa «desafio vigente», «desafio atual» nem «desafio dominante em determinada idade». Não se afirma início exato do segundo, fim exato do primeiro nem início exato do quarto. Não há sequência de períodos exclusivos. As faixas de Machado e da ABRAN não entram. As idades dos Ciclos de Vida e as dos Pináculos não entram.
 
 ## P14. Ano pessoal
 
-Status: pendente.
+Status: resolvida. Decisão em [0026](decisions/0026-ano-pessoal.md), aprovada pelo usuário em 2026-12-07 sobre a proposta 0.1 em [PERSONAL_YEAR_PROPOSAL.md](methodology/PERSONAL_YEAR_PROPOSAL.md).
 
-Decidir o procedimento do ano pessoal e o momento em que o ano numerológico troca: virada do calendário civil, aniversário, ou outro marco.
+Para uma data já aceita e um ano de referência explícito:
 
-## P15. Mês pessoal
+`AP = reduzir(mês + dia + ano de referência)`
 
-Status: pendente.
+O mês e o dia entram como estão na data. O ano entra com quatro algarismos, sem abreviação. A redução vai até um dígito de 1 a 9. 11, 22 e 33 seguem para 2, 4 e 6. Essa lista não passa aos outros indicadores.
 
-Decidir o procedimento do mês pessoal e se o mês numerológico acompanha o calendário civil ou o aniversário.
+O resultado é o Ano Pessoal do ano civil consultado. O MVP não determina um vigente numa data, não calcula cúspide e não cria regra de 29 de fevereiro, hora ou fuso. A sobreposição descrita nas páginas atuais de Decoz, e a cúspide de três meses registrada na ADR 0022 a partir do livro de 2002, permanecem contexto. Nenhuma duração vira calendário operacional.
+
+No MVP, o ano de referência pode ser o ano civil de nascimento ou um ano posterior. Anos anteriores ao nascimento não são oferecidos. Essa restrição é de produto e é independente da fórmula. Machado/ABRAN não entra no cálculo.
+
+Mês Pessoal e Dia Pessoal estão na decisão [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md). Os textos de 1 a 9 continuam em P18.
+
+A trilha guarda o mês, o dia, o ano de referência, a soma original, as etapas e o dígito final. Não guarda vigente, cúspide, hora nem fuso. Consulta fora do intervalo, ou data incompleta ou inválida, fica sem Ano Pessoal. Os indicadores do nome não dependem dessa data.
+
+## P15. Mês pessoal e dia pessoal
+
+Status: resolvida. Decisão em [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md), aprovada pelo usuário em 2026-12-07 sobre a proposta 0.2 em [PERSONAL_MONTH_DAY_PROPOSAL.md](methodology/PERSONAL_MONTH_DAY_PROPOSAL.md).
+
+Para uma data de nascimento já aceita, um ano de referência da decisão 0026 e uma data consultada válida na decisão 0018:
+
+`MP = reduzir(mês de nascimento + dia de nascimento + ano de referência + mês civil)`
+
+`DP = reduzir(mês de nascimento + dia de nascimento + ano de referência + mês civil + dia civil)`
+
+O mês civil entra inteiro, de 1 a 12. Dezembro é 12 na trilha. Essa apresentação é convenção do projeto: uma página de Decoz reduz 12 a 3 antes da soma, com o mesmo dígito e outra trilha. A forma curta, sobre o dígito já reduzido, não é o cálculo.
+
+A redução vai até um dígito de 1 a 9. 11, 22 e 33 seguem para 2, 4 e 6. Caminho de Vida, ano de nascimento, Ciclos de Vida, Pináculos e Desafios não entram.
+
+O resultado é o número do mês civil e do dia civil consultados. Não há vigente por influência nem cúspide individual. Uma nota geral pode mencionar a sobreposição descrita por Decoz, sem duração e sem previsão individual. A troca de dezembro para janeiro, e a do último dia para o dia 1, decorrem da fórmula.
+
+`2026-02-29` não produz número. `2024-02-29` entra como mês 2 e dia 29, sem regra especial de hora ou fuso. A consulta a partir do ano de nascimento, inclusive antes do aniversário nesse ano, é a restrição de produto da decisão 0026. Machado/ABRAN e os artigos de Berzoti não entram. Os textos, inclusive 16 e 25, continuam em P18.
+
+A trilha guarda a soma longa, o mês civil inteiro, o dia civil inteiro quando houver Dia Pessoal, as etapas e o dígito. Não guarda vigente nem cúspide individual. Data inválida, data incompleta ou ano anterior ao nascimento fica sem número. Os indicadores do nome não dependem dessa consulta.
 
 ## P16. Recorte do trimestre
 
-Status: pendente.
+Status: resolvida. Decisão em [0028](decisions/0028-recorte-do-trimestre.md), aprovada pelo usuário em 2026-12-07 sobre quatro decisões da proposta 0.1 em [QUARTER_WINDOW_PROPOSAL.md](methodology/QUARTER_WINDOW_PROPOSAL.md).
 
-Decidir quais três meses entram no relatório de Ciclos. Candidatos de produto, ainda sem escolha:
+P16 organiza a apresentação do relatório de Ciclos. Não cria indicador, fórmula, número de trimestre nem metodologia adicional. Decoz não apresenta regra numerológica própria de trimestre. A decisão é convenção de produto.
 
-- Trimestre civil
-- Três meses a partir do aniversário
-- Três meses a partir da compra ou da renovação
+O trimestre agrupa três Meses Pessoais da decisão [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md). Cada mês conserva o próprio dígito. Os três resultados não são somados nem reduzidos. Não há interpretação do trimestre. Os textos continuam em P18.
 
-A escolha é de produto e de metodologia ao mesmo tempo, porque muda quais meses pessoais são analisados.
+Os períodos são meses civis inteiros:
+
+1. Janeiro, fevereiro e março.
+2. Abril, maio e junho.
+3. Julho, agosto e setembro.
+4. Outubro, novembro e dezembro.
+
+A pessoa escolhe o ano civil e o trimestre. A data atual não seleciona o período. O trimestre escolhido não é vigente nem influência especial. A escolha não depende de nascimento, aniversário, compra, renovação nem assinatura.
+
+A consulta usa os limites das decisões [0026](decisions/0026-ano-pessoal.md) e [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md). Ano anterior ao nascimento não é oferecido. O ano de nascimento é oferecido, inclusive antes do aniversário. Anos posteriores seguem essas regras.
+
+29 de fevereiro não altera os períodos. Fevereiro permanece no primeiro trimestre, com 28 ou com 29 dias. Não há regra de aniversário, hora ou fuso. A validade da data continua na decisão [0018](decisions/0018-data-de-nascimento.md).
+
+Três meses a partir do aniversário, e três meses a partir da compra ou da renovação, não entram no MVP.
+
+A trilha guarda o ano escolhido, o índice do trimestre e os três meses civis. Cada mês guarda a trilha da decisão 0027. Não guarda soma, número trimestral, data atual como seletor, aniversário, compra, hora, fuso nem vigente.
 
 ## P17. Pináculo e desafio vigentes
 
-Status: pendente.
+Status: resolvida na apresentação. Os Desafios estão nas decisões [0024](decisions/0024-temporalidade-dos-desafios.md) e [0030](decisions/0030-apresentacao-interpretativa-das-faixas-dos-desafios.md). Os Pináculos estão na decisão [0025](decisions/0025-temporalidade-dos-pinaculos.md), aprovada pelo usuário em 2026-12-07 sobre a proposta 0.1 em [PINNACLE_TEMPORALITY_PROPOSAL.md](methodology/PINNACLE_TEMPORALITY_PROPOSAL.md). Os números dos Pináculos e as idades da fórmula continuam na decisão [0022](decisions/0022-pinaculos.md). Os números dos Desafios continuam na decisão [0023](decisions/0023-desafios.md).
 
-Os quatro números e as idades da fórmula do pináculo estão em P12. O dia exato em que um pináculo passa a vigorar continua aqui, junto com os itens que P12 deixou abertos. O desafio vigente depende de P13, que continua pendente. A fronteira dos Ciclos de Vida não preenche esta data.
+O MVP mostra os quatro Desafios e identifica o terceiro como principal. Mostra também as referências aproximadas da decisão 0030. Elas não selecionam desafio e não criam transição. Mostra os quatro Pináculos e os marcos `T`, `T + 9` e `T + 18`. Não calcula nem exibe o desafio vigente nem o Pináculo vigente. Não há transição automática em nenhum dos dois. A relação do livro de 2002 entre Pináculos e Anos Pessoais 9 e 1 fica como contexto e não escolhe período. Machado/ABRAN não entra. A fronteira dos Ciclos de Vida não entra.
 
-## P18. Interpretação integrada e síntese
+P14, P15, P16, P18 e P20 não são decididos aqui.
 
-Status: pendente. Este item é editorial, não aritmético.
+## P18. Política editorial
 
-Decidir:
+Status: resolvida na política. Decisão em [0029](decisions/0029-politica-editorial.md), aprovada pelo usuário em 2026-12-07 sobre a estrutura da proposta 0.1 em [INTERPRETATION_INVENTORY_PROPOSAL.md](methodology/INTERPRETATION_INVENTORY_PROPOSAL.md). O lote-piloto está na versão 0.5 de [PILOT_ENTRIES_PROPOSAL.md](methodology/PILOT_ENTRIES_PROPOSAL.md). Em 07/12/2026 o usuário aprovou os textos de Caminho de Vida 7, Expressão 7, Ano Pessoal 7 e Desafio 0. Em 08/12/2026 aprovou o texto integral do Caminho de Vida 11 na versão 0.5 e, no mesmo dia, os Caminhos de Vida 2 e 4 na versão 0.2, os Caminhos 6 e 22 na revisão 03, e o Caminho 33 no texto da 0.2 mantido na revisão 03, com a omissão registrada em [LIFE_PATH_33_EDITORIAL_ANALYSIS_2026-12-08.md](methodology/LIFE_PATH_33_EDITORIAL_ANALYSIS_2026-12-08.md). No mesmo dia aprovou os Pináculos 1 a 9 e 11 na versão 0.5, registrados em [PINNACLES_ENTRIES_DECISION_RECORD.md](methodology/PINNACLES_ENTRIES_DECISION_RECORD.md). Os Pináculos 22 e 33 não entram nessa aprovação. Em 09/12/2026 aprovou o Caminho de Vida 1 e, no mesmo dia, o Caminho de Vida 3, ambos na versão 0.1, o Caminho de Vida 5 na revisão 01, o Caminho de Vida 8 na revisão 02 e o Caminho de Vida 9 na versão 0.1, registrados em [LIFE_PATHS_BATCH_3_DECISION_RECORD.md](methodology/LIFE_PATHS_BATCH_3_DECISION_RECORD.md). No mesmo dia aprovou as Expressões 1, 2, 3, 4, 5, 6, 8, 9, 11, 22 e 33 na versão 0.1, registradas em [EXPRESSION_ENTRIES_DECISION_RECORD.md](methodology/EXPRESSION_ENTRIES_DECISION_RECORD.md). A Expressão 7 permanece a do lote-piloto. Essas aprovações não publicam o catálogo e não alteram `METHODOLOGY_STATUS`.
 
-- Quem aprova os textos
-- Se cada número tem um texto por tema
-- Se combinações de números geram textos próprios
-- Se a tradução para português, espanhol e inglês é literal ou adaptada
-- O que a “interpretação integrada” e a “síntese de autoconhecimento” acrescentam além dos temas separados
+Os textos futuros são organizados por metodologia, versão, tema, número e idioma. O formato da versão continua em P20. Cada indicador tem interpretação própria. O mesmo número não compartilha texto entre temas. Mestre preservado tem texto próprio. A raiz pode ser explicada nesse texto e não substitui o mestre. Vazio e incompleto não recebem interpretação numérica. Não há texto para resultado recusado pela ADR do indicador, nem para trimestre, dia de calendário, pináculo vigente ou desafio vigente.
 
-O catálogo em `numerology/interpretation` permanece vazio até essa aprovação. Texto aprovado entra com a versão da metodologia à qual pertence.
+Nenhum verbete entra no catálogo sem aprovação humana explícita. Pesquisa e redação não publicam o texto. Cada texto terá estado editorial identificável. Aprovação editorial não altera fórmula.
+
+A primeira leva não cria texto de combinação. Leitura cruzada fica em P18-B. Não se infere causalidade entre indicadores.
+
+O português é a referência editorial. Espanhol e inglês serão adaptações fiéis do português aprovado, sem interpretação nova, sem omissão de distinção e sem mudança de sentido. Inglês de fonte não é texto do produto.
+
+P18-A é o catálogo individual. Os cinco textos do lote-piloto, os cinco Caminhos do lote 2, os Caminhos de Vida 1 e 3 da versão 0.1, o Caminho de Vida 5 da revisão 01, o Caminho de Vida 8 da revisão 02, o Caminho de Vida 9 da versão 0.1, os Pináculos 1 a 9 e 11 da versão 0.5 e as Expressões 1, 2, 3, 4, 5, 6, 8, 9, 11, 22 e 33 da versão 0.1 estão aprovados e não publicados. O que ainda falta está contado em [REMAINING_ENTRIES_INVENTORY.md](methodology/REMAINING_ENTRIES_INVENTORY.md). P18-B é a interpretação integrada e a síntese. Terá especificação própria antes de qualquer texto. Poderá nomear convergência, complementaridade e tensão. Não poderá inventar causalidade, diagnóstico psicológico nem afirmação determinista. A síntese será concisa.
+
+Ficam fora do catálogo: dívida cármica como capítulo, número de ponte, atitude, maturidade, essência, trânsitos, desafio diário e Pirâmide Numerológica.
+
+O catálogo em `numerology/interpretation` permanece vazio.
 
 ## P19. Trilha de auditoria do cálculo
 
-Status: resolvida. Decisões em [0011](decisions/0011-reducao-por-indicador.md), [0016](decisions/0016-reducao-expressao-alma-personalidade.md), [0017](decisions/0017-estados-dos-indicadores-do-nome.md), [0018](decisions/0018-data-de-nascimento.md), [0019](decisions/0019-caminho-de-vida.md), [0020](decisions/0020-dia-de-nascimento.md), [0021](decisions/0021-ciclos-de-vida.md) e [0022](decisions/0022-pinaculos.md), com o nome em [0008](decisions/0008-nome-de-nascimento.md) e o Y em [0009](decisions/0009-classificacao-do-y.md).
+Status: resolvida. Decisões em [0011](decisions/0011-reducao-por-indicador.md), [0016](decisions/0016-reducao-expressao-alma-personalidade.md), [0017](decisions/0017-estados-dos-indicadores-do-nome.md), [0018](decisions/0018-data-de-nascimento.md), [0019](decisions/0019-caminho-de-vida.md), [0020](decisions/0020-dia-de-nascimento.md), [0021](decisions/0021-ciclos-de-vida.md), [0022](decisions/0022-pinaculos.md), [0023](decisions/0023-desafios.md), [0024](decisions/0024-temporalidade-dos-desafios.md), [0025](decisions/0025-temporalidade-dos-pinaculos.md), [0026](decisions/0026-ano-pessoal.md), [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md) e [0028](decisions/0028-recorte-do-trimestre.md), com o nome em [0008](decisions/0008-nome-de-nascimento.md) e o Y em [0009](decisions/0009-classificacao-do-y.md).
 
 O snapshot do cálculo guarda:
 
@@ -447,13 +534,56 @@ A trilha dos Pináculos, quando a data foi aceita, guarda em separado:
 - as idades da fórmula `T`, `T + 9` e `T + 18`
 - a versão da metodologia
 
-Essa trilha não guarda o dia da transição, o horário, o fuso, a cúspide do Ano Pessoal nem o pináculo de uma data de consulta. Data incompleta ou inválida fica sem número de pináculo e sem `T`. Os indicadores do nome não dependem dessa data.
+Essa trilha não guarda o dia da transição, o horário, o fuso, a cúspide do Ano Pessoal nem o Pináculo vigente de uma data de consulta. A omissão do vigente é a decisão [0025](decisions/0025-temporalidade-dos-pinaculos.md). Data incompleta ou inválida fica sem número de pináculo e sem `T`. Os indicadores do nome não dependem dessa data.
+
+A trilha dos Desafios, quando a data foi aceita, guarda em separado:
+
+- a data de nascimento de origem
+- o mês, o dia e o ano extraídos
+- a sequência de redução de cada parte até um dígito, com a marca de que 11, 22 ou 33 foram reduzidos só neste indicador
+- os quatro resultados da diferença absoluta
+- a marca de que um resultado 0 é número, e não `empty`
+- a marca de que o terceiro resultado é o principal
+- a versão da metodologia
+
+Essa trilha não guarda idade de início, idade de término, dia de fronteira, horário, fuso nem um desafio vigente. A omissão do vigente é a decisão [0024](decisions/0024-temporalidade-dos-desafios.md). Data incompleta ou inválida fica sem número de desafio. Os indicadores do nome não dependem dessa data.
+
+A trilha do Ano Pessoal, quando a data foi aceita e o ano de referência está no intervalo oferecido, guarda em separado:
+
+- o mês e o dia de nascimento
+- o ano de referência, com quatro algarismos
+- a soma original
+- as etapas da redução
+- o dígito final, de 1 a 9
+
+Essa trilha não guarda 11, 22 ou 33 como resultado, Número de Sol, partes reduzidas antes da soma, cúspide, hora, fuso nem um Ano Pessoal vigente. A omissão do vigente e da cúspide é a decisão [0026](decisions/0026-ano-pessoal.md). Ano anterior ao nascimento não é oferecido: essa recusa é de produto e não produz número. Data incompleta ou inválida fica sem Ano Pessoal. Os indicadores do nome não dependem dessa data.
+
+A trilha do Mês Pessoal e a do Dia Pessoal, quando a data de nascimento foi aceita, a data consultada é válida e o ano está no intervalo oferecido, guardam em separado:
+
+- o mês e o dia de nascimento
+- o ano de referência, com quatro algarismos
+- o mês civil inteiro, de 1 a 12, com dezembro como 12
+- o dia civil inteiro, no Dia Pessoal
+- a soma longa, as etapas e o dígito de 1 a 9
+
+Essas trilhas não guardam 11, 22 ou 33 como resultado, a forma curta como cálculo, cúspide individual, hora, fuso nem vigente. A omissão é a decisão [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md). Ano anterior ao nascimento não é oferecido. Data consultada inválida ou incompleta fica sem número. Os indicadores do nome não dependem dessa consulta.
+
+A trilha do trimestre, quando a data de nascimento foi aceita e o ano escolhido está no intervalo oferecido, guarda em separado:
+
+- o ano civil escolhido pela pessoa
+- o índice do trimestre escolhido, de 1 a 4
+- os três meses civis desse período
+- a trilha de Mês Pessoal de cada um, pela decisão [0027](decisions/0027-mes-pessoal-e-dia-pessoal.md)
+
+Essa trilha não guarda soma dos três dígitos, número trimestral, data atual como seletor, aniversário, compra, renovação, assinatura, hora, fuso nem vigente. A omissão é a decisão [0028](decisions/0028-recorte-do-trimestre.md). Ano anterior ao nascimento não é oferecido. Data de nascimento incompleta ou inválida fica sem os três meses. Os indicadores do nome não dependem dessa consulta.
 
 A forma física das colunas espera a persistência. O vocabulário do estado dos indicadores do nome já está fechado: `empty`, `incomplete`, `calculated` e `rejected`. Ver [0017](decisions/0017-estados-dos-indicadores-do-nome.md). O esquema do identificador de versão continua em P20.
 
 ## P20. Esquema de versão
 
 Status: pendente.
+
+A proposta de revisão está em [P20_VERSIONING_PROPOSAL.md](methodology/P20_VERSIONING_PROPOSAL.md). Ela não aceita esta pendência e não preenche versão no motor.
 
 Decidir:
 
@@ -465,10 +595,29 @@ Decidir:
 
 Enquanto o esquema não existir, o motor não publica número de versão. O carimbo de relatório só exige que as versões estejam presentes; não inventa o formato.
 
-## O que continua proibido
+## Implementação interna e o que continua proibido
 
-- Implementar redução, mapa de letras, desafio, ano pessoal ou qualquer outro cálculo antes da decisão correspondente
-- Implementar Pináculos, Ciclos de Vida, ou outro indicador já decidido, enquanto `METHODOLOGY_STATUS` for `pending`
+A decisão [0031](decisions/0031-implementacao-interna-do-motor.md) autoriza só o código interno dos sete indicadores do MVP. Não muda `METHODOLOGY_STATUS`, não aprova a P20 e não libera resultado para a aplicação. A decisão [0004](decisions/0004-motor-bloqueado.md) continua a bloquear a API pública enquanto o status for `pending`.
+
+### Autorizado pela decisão 0031
+
+- Implementação interna dos cálculos dos sete indicadores do MVP: Expressão, Alma, Personalidade, Caminho de Vida, Ciclos de Vida, Pináculos e Desafios
+- Criação de módulos e testes em `engine/internal`
+- Composição de leituras exclusivamente internas
+- Manutenção desse motor fora da API pública e da aplicação: `engine/index.ts` não importa nem exporta o módulo interno
+
+Essa exceção não cobre indicador fora desses sete grupos, não escolhe ciclo, pináculo ou desafio vigente, e não inclui as faixas etárias da decisão [0030](decisions/0030-apresentacao-interpretativa-das-faixas-dos-desafios.md) no motor.
+
+### Continua proibido enquanto `METHODOLOGY_STATUS` for `pending`
+
+- Disponibilizar resultados reais na interface
+- Expor resultados por API
+- Liberar relatórios com resultados reais
+- Habilitar persistência definitiva de análises
+- Publicar comercialmente a análise numerológica
+- Implementar, mesmo por dentro, indicador ou fórmula ainda sem decisão correspondente. O recorte do trimestre está na decisão [0028](decisions/0028-recorte-do-trimestre.md) e permanece sem código
 - Copiar uma fórmula “clássica” para o código como padrão provisório
 - Preencher interpretação com texto de exemplo que pareça resultado real
 - Gerar um PDF que apresente números ainda não especificados
+
+A implementação matemática interna e a aprovação metodológica que autoriza disponibilizar resultados continuam atos distintos.

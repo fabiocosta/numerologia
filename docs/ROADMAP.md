@@ -1,166 +1,115 @@
-# Roteiro de implementação
+# Roteiro do primeiro lançamento
 
-Cada etapa termina antes da próxima começar a depender dela. Itens de etapas diferentes podem ser preparados em paralelo só quando não exigem uma decisão ainda aberta.
+O recorte está em [MVP_SCOPE.md](MVP_SCOPE.md). As ADRs 0001 a 0030 permanecem aceitas. Este roteiro não autoriza cálculo e não muda `METHODOLOGY_STATUS`.
 
-A etapa recomendada agora é a 1.
+As fórmulas de Dia de Nascimento, Ano Pessoal, Mês Pessoal, Dia Pessoal e trimestre também permanecem aceitas. Ficam fora da primeira entrega. P14 a P17 não estão mais em aberto. O que este roteiro adia é a presença delas no produto inicial, não a regra.
 
-## 1. Fechamento da metodologia
+A etapa em curso é a fase 2, junto com o que da fase 1 ainda depende de pessoa: nome comercial e P20. A fase 3 pode andar em paralelo. A implementação interna do motor foi autorizada pela decisão [0031](decisions/0031-implementacao-interna-do-motor.md). Essa autorização não aceita a P20, não libera resultado na aplicação, não libera persistência definitiva e não altera `METHODOLOGY_STATUS`. Disponibilização dos cálculos, persistência e publicação comercial continuam decisões separadas.
 
-Objetivo: transformar [METHODOLOGY_SPEC.md](METHODOLOGY_SPEC.md) em regras escritas, começando pelo que o Mapa precisa.
+## Fase 1 — Escopo e documentação
 
-Entrega:
-
-- Decisões P1–P13 e P18–P20 registradas em `docs/decisions`, com a redação da regra
-- A especificação atualizada: cada item aprovado sai de “pendente” e ganha a regra literal
-- P14–P17 podem ficar para a etapa 10 se o Mapa for implementado antes de Ciclos
-
-Critério de saída: uma pessoa consegue implementar o cálculo a partir do texto, sem escolher uma variante.
-
-Não fazer: código aritmético “provisório”.
-
-## 2. Motor numerológico
-
-Depende da etapa 1, no recorte aprovado.
-
-Objetivo: cálculo determinístico em `numerology/engine`, ainda sem texto e sem PDF.
+Objetivo: o repositório descrever o recorte de sete indicadores sem apagar as regras adiadas.
 
 Entrega:
 
-- Funções puras para os números cuja regra já estiver aceita
-- `METHODOLOGY_STATUS` só muda para `approved` no recorte coberto
-- Versões preenchidas conforme P20
+- [MVP_SCOPE.md](MVP_SCOPE.md), [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) e este roteiro alinhados
+- Inventário editorial. A contagem vigente está em [REMAINING_ENTRIES_INVENTORY.md](methodology/REMAINING_ENTRIES_INVENTORY.md): no recorte, 35 aprovados, 43 propostos e 2 não iniciados. A contagem 24 / 54 / 2 é o retrato anterior à aprovação das onze Expressões e não é o estado atual
+- Inconsistências antigas do roteiro anterior registradas aqui, não reescritas dentro das ADRs
 
-Critério de saída: o mesmo nome e a mesma data produzem o mesmo resultado na versão publicada.
+Critério de saída: uma pessoa consegue dizer o que entra, o que fica para depois e o que já está aprovado.
 
-## 3. Testes matemáticos
+Ainda depende de decisão humana, sem bloquear a redação: o nome comercial e a proposta de P20, que está no arquivo de escopo e não está aceita.
 
-Acompanha a etapa 2. Não é uma fase posterior solta.
+## Fase 2 — Conteúdo editorial
 
-Entrega:
+Objetivo: 80 verbetes em português, aprovados um a um.
 
-- Casos de exemplo aprovados junto da metodologia, incluindo bordas de redução, letras acentuadas e datas
-- Testes que falham se a regra documentada e o código divergirem
+Entrega, nesta ordem de eficiência:
 
-Critério de saída: cada número exposto pelo motor tem casos que saíram da especificação, não de uma suíte inventada no código.
+1. Leitura humana dos Caminhos 2, 4, 6, 22 e 33, concluída por aprovação em 08/12/2026. Os Caminhos 2 e 4 estão na versão 0.2. Os Caminhos 6 e 22 estão na revisão 03. O Caminho 33 está no texto da 0.2 mantido na revisão 03. O registro é [LIFE_PATHS_BATCH_2_DECISION_RECORD.md](methodology/LIFE_PATHS_BATCH_2_DECISION_RECORD.md). Esta linha não abre o item seguinte.
+2. Pesquisa de fonte de Alma, Personalidade e Ciclos de Vida. Os Pináculos 1 a 9 e 11 foram aprovados em 08/12/2026 na versão 0.5. O registro é [PINNACLES_ENTRIES_DECISION_RECORD.md](methodology/PINNACLES_ENTRIES_DECISION_RECORD.md). Esta linha não abre os Pináculos 22 e 33.
+3. Redação com fonte já localizada: Desafios 1 a 8. Os Caminhos 1, 3, 5, 8 e 9 foram aprovados em 09/12/2026. O 5 está na revisão 01. O 8 está na revisão 02. O 9 está na versão 0.1. As Expressões 1, 2, 3, 4, 5, 6, 8, 9, 11, 22 e 33 foram aprovadas no mesmo dia, na versão 0.1. A Expressão 7 permanece a versão 0.2. O registro é [EXPRESSION_ENTRIES_DECISION_RECORD.md](methodology/EXPRESSION_ENTRIES_DECISION_RECORD.md). Esta linha não abre Alma nem Personalidade.
+4. Redação dos quatro grupos pesquisados só se a pesquisa achar verbete, ou depois de uma decisão humana se não achar.
 
-## 4. Biblioteca de interpretações
+Critério de saída: os 80 textos estão `approved` no inventário e ainda podem estar fora do catálogo técnico até a versão existir.
 
-Depende de P18 e das versões da etapa 1.
+Não fazer: tratar proposta como aprovação, copiar o Caminho para a Expressão, importar Machado, ou escrever P18-B.
 
-Objetivo: textos em português, espanhol e inglês, endereçados por metodologia, versão, tema, número e idioma.
+## Fase 3 — Preparação técnica
 
-Entrega:
+Pode acompanhar a fase 2. Não calcula.
 
-- Catálogo em `numerology/interpretation`
-- Busca que não calcula
-- Ausência de texto para chave desconhecida, sem inventar fallback editorial
-
-Critério de saída: trocar a versão da metodologia não reescreve o texto de um relatório já carimbado.
-
-## 5. Mapa Integral
-
-Depende das etapas 2, 3 e 4 no recorte do Mapa.
-
-Objetivo: gerar o documento do Mapa e guardar o carimbo de versão.
+Objetivo: a aplicação guarda dono, nome original, nome normalizado e data, e sabe recusar cálculo.
 
 Entrega:
 
-- Montagem do relatório a partir do motor e da interpretação
-- Persistência do carimbo e das entradas normalizadas
-- PDF somente quando a representação estiver especificada; a escolha da biblioteca entra nessa hora, com justificativa
+- Conta e sessão, ainda sem cobrança
+- Persistência dessas entradas
+- Contratos de relatório que exigem as duas versões, como o carimbo já esboçado
+- Testes que continuam provando o bloqueio da aplicação. Os casos do recorte têm cobertura no motor interno, sem saída para a aplicação
+- Especificação da representação do PDF, se ele permanecer no lançamento
 
-Critério de saída: um mapa antigo continua abrindo com a metodologia e o cálculo da época, mesmo depois de uma versão nova.
+Critério de saída: a API pública do motor não exporta cálculo. `assertMethodologyApproved()` continua lançando erro. O código interno autorizado pela decisão 0031 não é importado pela aplicação e não conta como entrega desta fase.
 
-Esta etapa entrega o Mapa pitagórico. A Pirâmide Numerológica não entra na montagem, no motor nem no PDF.
+## Fase 4 — Motor de cálculo
 
-## 6. Cadastro e autenticação
+A implementação interna dos sete indicadores foi autorizada pela decisão [0031](decisions/0031-implementacao-interna-do-motor.md), com as regras já escritas. A P20 não era pré-condição dessa autorização. A aritmética interna não depende dos 80 textos. O lançamento depende deles.
 
-Pode ser desenhada em paralelo à metodologia. A persistência de dados pessoais espera esta etapa.
+Essa autorização não aprovou a P20, não liberou resultados na aplicação, não liberou persistência definitiva e não alterou `METHODOLOGY_STATUS`.
 
-Objetivo: conta, sessão e autorização por dono.
+Objetivo interno, já autorizado: os sete indicadores, determinísticos, com trilha, sem saída para a aplicação.
 
-Entrega:
+O que continua fora desta autorização, cada um por decisão humana própria:
 
-- Decisão do mecanismo de autenticação
-- Acesso negado ao recurso de outra pessoa
-- Ainda sem cobrança
+- disponibilização de cálculos reais à aplicação
+- preenchimento de versões, depois de a P20 ser aceita
+- alteração de `METHODOLOGY_STATUS`
+- persistência definitiva das análises
+- publicação comercial
 
-Critério de saída: um registro pessoal só é lido ou escrito pelo dono autenticado.
+Critério do código interno: os casos de [TEST_CASES.md](methodology/TEST_CASES.md) do recorte passam no motor interno. Entrada inválida não produz número e não invalida o que a ADR manda preservar. A aplicação continua sem esses números.
 
-## 7. Caderno de Integração
+## Fase 5 — Aplicação
 
-Depende da etapa 6. Os tipos de registro já existem na fronteira de domínio.
+Depende das fases 3 e 4, e dos textos aprovados que a tela for mostrar.
 
-Objetivo: caderno privado e permanente.
-
-Entrega:
-
-- Registros livres, orientados, temas, intenções e revisões trimestrais
-- Percepção como rótulo livre da pessoa
-- Histórico cronológico
-- Nenhum caminho em que o assistente grave no caderno
-
-Critério de saída: criar, listar e revisar registros não altera autoria nem visibilidade privada.
-
-O assistente em si continua fora. Quando for feito, o contrato é: a pessoa aciona, escolhe o texto enviado, e o retorno não é gravado sozinho.
-
-## 8. Pagamentos
-
-Depende das etapas 5 e 6 para vender o Mapa. Preços e provedores precisam estar decididos.
-
-Objetivo: cobrar por adaptadores, um por provedor, sem espalhar o fornecedor pelo domínio.
+Objetivo: a pessoa informa o nome e a data, vê a análise e abre de novo o mesmo relatório.
 
 Entrega:
 
-- Preços em BRL, PYG e USD
-- Porta `PaymentProvider` implementada pelos adaptadores escolhidos
-- Compra única do Mapa liberando o relatório daquela pessoa
+- Fluxo de entrada sem campos novos
+- Apresentação das idades e das faixas já aceitas, sem vigente automático
+- Histórico das análises daquela conta
+- PDF, enquanto a premissa do escopo não for retirada
 
-Critério de saída: trocar ou acrescentar um provedor não muda motor, interpretação nem caderno.
+Critério de saída: um relatório antigo abre com a metodologia e o cálculo gravados.
 
-## 9. Internacionalização
+## Fase 6 — Validação e lançamento
 
-A base de catálogos `pt`, `es` e `en` já existe. Esta etapa completa a experiência.
-
-Objetivo: a pessoa usa a interface e os relatórios no idioma escolhido.
-
-Entrega:
-
-- Decisão de roteamento de idioma
-- Troca de idioma persistida, se a conta já existir
-- Relatórios e caderno respeitando o idioma sem misturar metodologia
-
-Critério de saída: os três idiomas cobrem a interface e os textos aprovados do produto que estiver no ar.
-
-Parte disso pode acompanhar as etapas 4 e 5. Não precisa esperar o pagamento.
-
-## 10. Ciclos e assinatura trimestral
-
-Depende de P14–P17, do motor, da interpretação, da conta e do pagamento recorrente.
-
-Objetivo: acompanhamento trimestral.
+Objetivo: os onze critérios de [MVP_SCOPE.md](MVP_SCOPE.md) estão verdadeiros.
 
 Entrega:
 
-- Ano pessoal, mês pessoal e os três meses do trimestre
-- Pináculo e desafio vigentes
-- Relatório trimestral carimbado
-- Assinatura trimestral por adaptador, com estado de acesso
-- Ligações ao Caderno: intenções, revisão e histórico
+- Suíte do recorte sem regressão
+- Leitura final dos textos que a versão publica
+- Conferência de que o nome comercial não promete indicador adiado
+- Portão de venda separado: preço, provedor e cobrança, se a decisão for vender nesta mesma etapa
 
-Critério de saída: um trimestre encerrado permanece consultável na versão com que foi gerado, e a renovação não reescreve o trimestre anterior.
+Critério de saída: a análise pode ser gerada. Vender é uma decisão adicional.
 
-## Depois do MVP
+## Depois do primeiro lançamento
+
+### Mapa Numerológico Integral
+
+Dia de Nascimento, P18-B e a síntese. Não começa antes da especificação de P18-B.
+
+### Ciclos
+
+Ano Pessoal, Mês Pessoal, Dia Pessoal, trimestre e assinatura. As regras já aceitas não precisam ser reabertas para existirem. O produto espera a fase própria.
 
 ### Pirâmide Numerológica
 
-Decisão de escopo em [0014](decisions/0014-piramide-pos-mvp.md). Não é etapa deste roteiro.
-
-Objetivo futuro: módulo complementar do Mapa Numerológico Integral, oferecido como aprofundamento a quem já possui o Mapa.
-
-A fase só começa depois do MVP do Mapa, com uma decisão própria. Essa decisão escolhe o lugar do módulo e escreve as regras da pirâmide fora da especificação pitagórica.
-
-Até lá, não há cálculo, texto, PDF, preço nem código da pirâmide.
+Decisão de escopo em [0014](decisions/0014-piramide-pos-mvp.md). Continua fora deste roteiro.
 
 ## Fora do roteiro até decisão explícita
 
@@ -169,3 +118,4 @@ Até lá, não há cálculo, texto, PDF, preço nem código da pirâmide.
 - Microsserviços
 - Compartilhamento público do caderno
 - Leitura automática de registros pelo assistente
+- Indicadores adiados em [MVP_SCOPE.md](MVP_SCOPE.md)

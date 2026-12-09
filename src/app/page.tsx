@@ -1,42 +1,60 @@
+import Link from "next/link";
+
+import { ContentColumn } from "@/components/ContentColumn";
+import { INDICATOR_IDS, indicatorHref } from "@/app/demonstration/fixture";
 import { DEFAULT_LOCALE, getMessages } from "@/domains/internationalization";
 
 const copy = getMessages(DEFAULT_LOCALE);
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-10 px-6 py-20">
-      <header className="flex flex-col gap-3">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-stone-500">
-          {copy.eyebrow}
+    <ContentColumn width="wide">
+      <section className="max-w-3xl">
+        <p className="text-xs font-medium uppercase tracking-[0.22em] text-institutional">
+          {copy.homePage.eyebrow}
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight text-stone-900">{copy.title}</h1>
-        <p className="text-lg leading-relaxed text-stone-700">{copy.description}</p>
-      </header>
-
-      <p className="border-l-2 border-stone-300 pl-4 text-stone-800">{copy.status}</p>
-
-      <section className="grid gap-4">
-        <h2 className="text-sm font-medium uppercase tracking-[0.14em] text-stone-500">
-          {copy.productsHeading}
-        </h2>
-        <article className="rounded-lg border border-stone-200 bg-white p-5">
-          <h3 className="font-medium text-stone-900">{copy.integralMap}</h3>
-          <p className="mt-1 text-stone-600">{copy.integralMapDetail}</p>
-        </article>
-        <article className="rounded-lg border border-stone-200 bg-white p-5">
-          <h3 className="font-medium text-stone-900">{copy.cycles}</h3>
-          <p className="mt-1 text-stone-600">{copy.cyclesDetail}</p>
-        </article>
-        <article className="rounded-lg border border-stone-200 bg-white p-5">
-          <h3 className="font-medium text-stone-900">{copy.notebook}</h3>
-          <p className="mt-1 text-stone-600">{copy.notebookDetail}</p>
-        </article>
+        <h1 className="mt-6 font-editorial text-4xl leading-tight text-ink sm:text-5xl md:text-6xl">
+          {copy.homePage.title}
+        </h1>
+        <p className="mt-6 text-lg leading-relaxed text-ink">{copy.homePage.lead}</p>
+        <Link
+          href="/map/birth"
+          className="mt-10 inline-flex min-h-11 items-center rounded-md bg-institutional px-6 py-3 text-sm font-medium text-white motion-safe:transition-colors hover:bg-institutional/90"
+        >
+          {copy.homePage.cta}
+        </Link>
       </section>
 
-      <footer className="flex flex-col gap-1 text-sm text-stone-500">
-        <p>{copy.languages}</p>
-        <p>{copy.currencies}</p>
-      </footer>
-    </main>
+      <section className="mt-20 max-w-5xl">
+        <h2 className="font-editorial text-3xl text-ink sm:text-4xl">{copy.homePage.indicatorsHeading}</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink">{copy.homePage.indicatorsIntro}</p>
+        <ol className="mt-8 border-y border-line">
+          {INDICATOR_IDS.map((id, index) => (
+            <li key={id} className="border-b border-line last:border-b-0">
+              <Link
+                href={indicatorHref[id]}
+                className="group grid gap-3 py-6 sm:grid-cols-[7rem_1fr] sm:items-baseline"
+              >
+                <span className="flex items-center gap-3 font-editorial text-lg text-ink">
+                  <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <span className="block font-editorial text-2xl text-ink motion-safe:transition-colors group-hover:text-institutional">
+                    {copy.indicators[id].name}
+                  </span>
+                  <span className="mt-2 block leading-relaxed text-ink">{copy.indicators[id].summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-20 max-w-3xl border-t border-line pt-10">
+        <h2 className="font-editorial text-3xl text-ink">{copy.homePage.proposalHeading}</h2>
+        <p className="mt-4 text-lg leading-relaxed text-ink">{copy.homePage.proposal}</p>
+      </section>
+    </ContentColumn>
   );
 }

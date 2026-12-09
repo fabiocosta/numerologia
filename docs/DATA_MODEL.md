@@ -1,8 +1,10 @@
 # Modelo de dados
 
-Este é um modelo conceitual. Não há migração, ORM nem tabelas criadas. A persistência só começa depois da autenticação e da autorização por dono. Até lá, a aplicação não grava dados pessoais.
+Este documento mistura o modelo conceitual do produto com o estado atual do MVP comercial.
 
-Os nomes abaixo descrevem conceitos. Os nomes físicos das colunas ficam para a decisão de acesso ao banco.
+O esquema físico comercial (usuários, sessões, análises de demonstração, pedidos, auditoria) está em `db/migrations/` e é aplicado com `npm run db:migrate`. Acesso via SQL direto (`pg`), sem ORM. Ver [OPS_POSTGRES.md](OPS_POSTGRES.md).
+
+A persistência metodológica definitiva (snapshot com `methodologyVersion` / `calculationVersion`) continua bloqueada pelo gate e pela P20.
 
 ## Princípios
 
