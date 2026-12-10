@@ -59,11 +59,20 @@ function formatDate(iso: string): string {
 export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
   const { draft } = useReadingDraft();
   const [report, setReport] = useState<FreeSampleReport | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const [pending, startTransition] = useTransition();
   const [email, setEmail] = useState("");
   const [waitlistMessage, setWaitlistMessage] = useState<string | null>(null);
   const [waitlistError, setWaitlistError] = useState<string | null>(null);
   const [activeChapter, setActiveChapter] = useState<string>("life-path");
+
+  const matchedReport =
+    draft &&
+    report &&
+    report.person.fullBirthName === draft.fullBirthName &&
+    report.person.birthDate === draft.birthDate
+      ? report
+      : null;
 
   useEffect(() => {
     if (!draft) {
@@ -71,19 +80,27 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
     }
 
     let cancelled = false;
-    startTransition(async () => {
-      const result = await loadFreeSampleReport({
+    startTransition(() => {
+      void loadFreeSampleReport({
         fullBirthName: draft.fullBirthName,
         birthDate: draft.birthDate,
-      });
-      if (cancelled) {
-        return;
-      }
-      if ("error" in result) {
-        setReport(null);
-        return;
-      }
-      setReport(result);
+      })
+        .then((result) => {
+          if (cancelled) {
+            return;
+          }
+          if ("error" in result) {
+            setLoadError(true);
+            return;
+          }
+          setLoadError(false);
+          setReport(result);
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setLoadError(true);
+          }
+        });
     });
 
     return () => {
@@ -103,16 +120,30 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
     );
   }
 
-  if ((pending && !report) || !report) {
+  if (loadError && !matchedReport) {
+    return (
+      <div className="mt-10">
+        <EmptyState
+          title={labels.missingTitle}
+          description={labels.missingBody}
+          action={{ href: "/map/birth", label: labels.createLabel }}
+        />
+      </div>
+    );
+  }
+
+  if (pending || !matchedReport) {
     return <p className="mt-10 text-ink">{labels.loading}</p>;
   }
 
-  const freeChapter = report.freeChapter;
+  const reportView = matchedReport;
+
+  const freeChapter = reportView.freeChapter;
   const locked =
     activeChapter === "expression"
       ? null
-      : (report.lockedChapters.find((chapter) => chapter.id === activeChapter) ??
-        report.lockedChapters[0] ??
+      : (reportView.lockedChapters.find((chapter) => chapter.id === activeChapter) ??
+        reportView.lockedChapters[0] ??
         null);
 
   async function onWaitlist(event: React.FormEvent<HTMLFormElement>) {
@@ -131,22 +162,22 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
     <div className="mt-10 space-y-14">
       <aside className="rounded-lg border border-attention/40 bg-sand px-5 py-4" data-reading="demonstration">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-attention">{labels.demoBadge}</p>
-        <p className="mt-3 leading-relaxed text-ink">{report.introduction}</p>
+        <p className="mt-3 leading-relaxed text-ink">{reportView.introduction}</p>
       </aside>
 
       <header className="max-w-3xl">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-institutional">{labels.title}</p>
         <h1 className="mt-4 font-editorial text-4xl leading-tight text-ink sm:text-5xl">
-          {report.title}
+          {reportView.title}
         </h1>
         <dl className="mt-6 space-y-2 text-ink">
           <div>
             <dt className="inline font-medium">{labels.nameLabel}: </dt>
-            <dd className="inline">{report.person.fullBirthName}</dd>
+            <dd className="inline">{reportView.person.fullBirthName}</dd>
           </div>
           <div>
             <dt className="inline font-medium">{labels.dateLabel}: </dt>
-            <dd className="inline">{formatDate(report.person.birthDate)}</dd>
+            <dd className="inline">{formatDate(reportView.person.birthDate)}</dd>
           </div>
         </dl>
         <Link
@@ -162,7 +193,7 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
           {labels.overviewHeading}
         </h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {report.overview.map((card) => (
+          {reportView.overview.map((card) => (
             <li key={card.id}>
               <article className={`${surfaceCard} flex h-full flex-col`}>
                 <div className="flex items-start justify-between gap-3">
@@ -237,8 +268,8 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
               <p className="mt-8 text-ink">{labels.preparing}</p>
             )}
             <div className="mt-10 rounded-md border border-line bg-ivory px-4 py-5">
-              <p className="font-editorial text-xl text-ink">{report.commercial.headline}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink">{report.commercial.body}</p>
+              <p className="font-editorial text-xl text-ink">{reportView.commercial.headline}</p>
+              <p className="mt-3 text-sm leading-relaxed text-ink">{reportView.commercial.body}</p>
             </div>
           </article>
         ) : (
@@ -248,9 +279,9 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
 
       <section aria-labelledby="sample-cta" className={`${surfaceCard} max-w-3xl`}>
         <h2 id="sample-cta" className="font-editorial text-3xl text-ink">
-          {report.commercial.headline}
+          {reportView.commercial.headline}
         </h2>
-        <p className="mt-4 leading-relaxed text-ink">{report.commercial.body}</p>
+        <p className="mt-4 leading-relaxed text-ink">{reportView.commercial.body}</p>
         <ul className="mt-6 list-disc space-y-2 pl-5 text-ink">
           <li>Los siete indicadores del mapa</li>
           <li>Interpretaciones completas cuando estén autorizadas</li>
@@ -261,7 +292,7 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
           href="/comprar"
           className="mt-8 inline-flex min-h-11 items-center rounded-md bg-institutional px-5 py-2 text-sm font-medium text-white motion-safe:transition-colors hover:bg-institutional/90"
         >
-          {report.commercial.cta}
+          {reportView.commercial.cta}
         </Link>
         <form className="mt-10 space-y-4 border-t border-line pt-8" onSubmit={onWaitlist}>
           <p className="text-sm text-ink">Si preferís, dejá tu correo para recibir novedades.</p>
@@ -301,7 +332,7 @@ export function FreeSampleReportView({ labels }: { labels: FreeSampleLabels }) {
           {labels.blockersHeading}
         </h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">
-          {report.authorization.missing.map((item) => (
+          {reportView.authorization.missing.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>

@@ -87,31 +87,31 @@ const portuguese = {
   indicators: {
     expression: {
       name: "Expressão",
-      summary: "Talentos e capacidades associados ao nome completo.",
+      summary: "Os talentos e capacidades que o nome completo sugere para o caminho.",
     },
     soul: {
       name: "Alma",
-      summary: "Motivações internas.",
+      summary: "O que move por dentro: desejos, motivações e anseios mais profundos.",
     },
     personality: {
       name: "Personalidade",
-      summary: "Imagem e expressão externa.",
+      summary: "Como os outros te percebem e a imagem que projetas no dia a dia.",
     },
     "life-path": {
       name: "Caminho de Vida",
-      summary: "O resultado principal e a interpretação específica desse número.",
+      summary: "O fio condutor da vida: orientação, aprendizagem e sentido de conjunto.",
     },
     "life-cycles": {
       name: "Ciclos de Vida",
-      summary: "Três números e os marcos de idade T e T + 27.",
+      summary: "Três etapas longas da vida, com momentos de mudança marcados pela idade.",
     },
     pinnacles: {
       name: "Pináculos",
-      summary: "Quatro números e os marcos T, T + 9 e T + 18.",
+      summary: "Quatro fases de oportunidade e crescimento ao longo dos anos.",
     },
     challenges: {
       name: "Desafios",
-      summary: "Quatro resultados, com o terceiro identificado como principal.",
+      summary: "Quatro temas de aprendizagem; o terceiro destaca-se como o desafio principal.",
     },
   },
   sections: {
@@ -281,36 +281,36 @@ const spanish = {
       "La lectura reúne siete indicadores del nombre y de la fecha de nacimiento. Cada uno tendrá número y texto propios cuando haya un resultado autorizado y un texto publicado.",
     proposalHeading: "La propuesta",
     proposal:
-      "El mapa parte del nombre completo de nacimiento y de la fecha de nacimiento. Esta interfaz organiza la lectura, conserva lo que informas en esta visita y deja la validación, el cálculo y el rastro para el motor. Nada en esta pantalla produce un número.",
+      "El mapa parte de tu nombre completo de nacimiento y de tu fecha de nacimiento. Aquí organizamos la lectura y guardamos lo que informás solo durante esta visita. Los números personales llegan cuando el cálculo esté autorizado.",
   },
   indicators: {
     expression: {
       name: "Expresión",
-      summary: "Talentos y capacidades asociados al nombre completo.",
+      summary: "Los talentos y capacidades que tu nombre completo sugiere para el camino.",
     },
     soul: {
       name: "Alma",
-      summary: "Motivaciones internas.",
+      summary: "Lo que te mueve por dentro: deseos, motivaciones y anhelos más profundos.",
     },
     personality: {
       name: "Personalidad",
-      summary: "Imagen y expresión externa.",
+      summary: "Cómo te perciben los demás y la imagen que proyectás en el día a día.",
     },
     "life-path": {
       name: "Camino de Vida",
-      summary: "El resultado principal y la interpretación específica de ese número.",
+      summary: "El hilo conductor de tu vida: orientación, aprendizaje y sentido de conjunto.",
     },
     "life-cycles": {
       name: "Ciclos de Vida",
-      summary: "Tres números y los hitos de edad T y T + 27.",
+      summary: "Tres etapas largas de la vida, con momentos de cambio marcados por la edad.",
     },
     pinnacles: {
       name: "Pináculos",
-      summary: "Cuatro números y los hitos T, T + 9 y T + 18.",
+      summary: "Cuatro fases de oportunidad y crecimiento a lo largo de los años.",
     },
     challenges: {
       name: "Desafíos",
-      summary: "Cuatro resultados, con el tercero identificado como principal.",
+      summary: "Cuatro temas de aprendizaje; el tercero se destaca como el desafío principal.",
     },
   },
   sections: {
@@ -481,31 +481,31 @@ const english = {
   indicators: {
     expression: {
       name: "Expression",
-      summary: "Talents and capacities associated with the full name.",
+      summary: "The talents and capacities your full name suggests for the path ahead.",
     },
     soul: {
       name: "Soul",
-      summary: "Inner motivations.",
+      summary: "What moves you inwardly: deeper desires, motivations, and longings.",
     },
     personality: {
       name: "Personality",
-      summary: "Image and outward expression.",
+      summary: "How others perceive you and the image you project day to day.",
     },
     "life-path": {
       name: "Life Path",
-      summary: "The principal result and the specific interpretation of that number.",
+      summary: "The through-line of your life: orientation, learning, and overall sense.",
     },
     "life-cycles": {
       name: "Life Cycles",
-      summary: "Three numbers and the age markers T and T + 27.",
+      summary: "Three long life stages, with age-marked moments of change.",
     },
     pinnacles: {
       name: "Pinnacles",
-      summary: "Four numbers and the markers T, T + 9, and T + 18.",
+      summary: "Four phases of opportunity and growth across the years.",
     },
     challenges: {
       name: "Challenges",
-      summary: "Four results, with the third identified as the principal one.",
+      summary: "Four learning themes; the third stands out as the principal challenge.",
     },
   },
   sections: {
